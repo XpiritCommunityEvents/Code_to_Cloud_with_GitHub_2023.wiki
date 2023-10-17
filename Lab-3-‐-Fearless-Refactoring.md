@@ -2,6 +2,8 @@
 
 You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat as your assistant.
 
+First we'll set up our guard rail: create a feature branch for this bugfix named `feature/fix-discount`
+
 In the `EventRepository` class, there is a method that randomly applies a discount to an event, putting one event on special offer. It is applying the wrong discount: we need it to apply a 25% discount instead of 20%.
 
 - Navigate to the `EventRepository`.
@@ -16,14 +18,25 @@ In the `EventRepository` class, there is a method that randomly applies a discou
 - Review the answer, play around with it, asking more questions until you are happy with the result
 - Apply the suggested changes to your code, including the unit test code it suggests (you can put the unit test in the `unittests` project)
 
+- Commit the changes to your feature branch
+
+💡 Should this be one commit?
+💡 Which GitMoji or _conventional commit notation_ would you use in the comment?
+
+- Create a PR from your feature branch to `main` and review it
+- Validate that the CI pipeline succeeds
+- Complete the PR
+
 ## Lab 3b - Refactoring code for a new feature
 
 The GloboTicket product owner asks your team to develop a back-office application for managing the list of artists. Your architect has already scaffolded an API Controller for CRUD (Create, Read, Update, Delete) operations on the `Artist` entity: the `ArtistController`.
 
-You now need to wire up the controller to some actual logic that works against our database. There is already some legacy code in the codebase for adding an artist to the database and fetching a list of artists.
+You now need to wire up the controller to some actual logic that works against our database. There is already some legacy code in the codebase for adding an artist to the database and fetching a list of artists which you'll have to decide what to do with.
+
+First we'll set up our guard rail: create a feature branch for this bugfix named `feature/artist-management-api`
 
 - Find this code in `EventRepository`
-- Which interface defines these methods
+- Which interface defines these methods?
 
 You need to add methods for getting a single `Artist` by ID, and for deleting an `Artist` by ID.
 
@@ -41,3 +54,13 @@ You need to add methods for getting a single `Artist` by ID, and for deleting an
 - Consume the interface from the `ArtistController`
 
 💡 How has the code improved with your refactoring as part of introducing this new feature?
+
+- Commit the changes to your feature branch
+
+💡 Should this be one commit?
+💡 How would you split up the work in separate commits?
+💡 Which GitMoji or _conventional commit notation_ would you use in the comment?
+
+- Create a PR from your feature branch to `main` and review it
+- Validate that the CI pipeline succeeds
+- Complete the PR
