@@ -18,3 +18,26 @@ In the `EventRepository` class, there is a method that randomly applies a discou
 
 ## Lab 3b - Refactoring code for a new feature
 
+The GloboTicket product owner asks your team to develop a back-office application for managing the list of artists. Your architect has already scaffolded an API Controller for CRUD (Create, Read, Update, Delete) operations on the `Artist` entity: the `ArtistController`.
+
+You now need to wire up the controller to some actual logic that works against our database. There is already some legacy code in the codebase for adding an artist to the database and fetching a list of artists.
+
+- Find this code in `EventRepository`
+- Which interface defines these methods
+
+You need to add methods for getting a single `Artist` by ID, and for deleting an `Artist` by ID.
+
+💡 Does it make sense to add them to `IEventRepository`? Why (not)? Does it make sense to keep methods for managing artists for a back-office application in the same interface as those for reading events for the webshop?
+
+> Think about the _Single Responsibility_ and _Interface Segregation_ principles in SOLID.
+
+- Introduce a new interface `IManageArtists`
+- Redesign the `IManageArtists` interface so that it covers the use case for managing artist data
+
+💡 Can the implementation still be in `EventRepository`? Why? Why not?
+
+- According to your design senses, implement the new methods in a suitable class (you can suffice with a default `throw new NotImplementedException()` implementation
+- Wire up the new interface and its implementing class in the `Program.cs` of the `catalog` service
+- Consume the interface from the `ArtistController`
+
+💡 How has the code improved with your refactoring as part of introducing this new feature?
