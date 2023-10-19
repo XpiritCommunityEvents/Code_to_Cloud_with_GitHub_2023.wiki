@@ -47,8 +47,4 @@ In this Hands-On Lab, you will learn how to navigate GitHub, create a new file, 
 - Add the 'yourhandle.md' file as 'readme.md' in this repository and commit it.
 - Navigate to [github.com/yourhandle](https://github.com/yourhandle) and see how it shows up.
 
-## Conclusion
-[Optional conclusion or summary]
 
-## Review
-[Open for discussion and review of the lab]
