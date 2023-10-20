@@ -45,6 +45,7 @@ In the files section of your Codespace, navigate to the `.devcontainer` folder a
 		"GitHub.copilot-chat",
 		"github.vscode-github-actions"
 	]
+```
 
 ## Step 8: Install Azure CLI
 To install additional features in the container itself, follow these steps:
