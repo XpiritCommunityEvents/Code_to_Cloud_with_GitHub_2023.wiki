@@ -25,7 +25,7 @@ For this lab, we will protect the `main` branch by requiring pull requests for m
 
 Now we can safely work with our code without being afraid of pushing unwanted changes to the `main` branch.
 
-## Lab 4a - Fixing a Bug
+## Lab 4b - Fixing a Bug
 
 You are asked to fix a bug in the GloboTickets application. The special offer discount percentage is wrong and it needs to be fixed.
 
@@ -63,7 +63,7 @@ git checkout -b feature/fix-discount
 11. Validate that the CI pipeline succeeds.
 12. Complete the PR.
 
-## Lab 4b - Refactoring Code for a New Feature
+## Lab 4c - Refactoring Code for a New Feature
 
 ### Objective
 
