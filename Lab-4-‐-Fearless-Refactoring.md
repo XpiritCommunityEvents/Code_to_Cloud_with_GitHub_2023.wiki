@@ -1,6 +1,6 @@
 ### Objective
 
-In this lab, you are going to fix a bug and implement a feature in the GloboTickets application. You will be setting up guard rails and use GitHub CoPilot Chat as your assistant in so you can make these changes with confidence.
+In this lab, you are going to fix a bug and implement a feature in the GloboTicket application. You will be setting up guard rails and use GitHub CoPilot Chat as your assistant in so you can make these changes with confidence.
 
 ## Lab 4a - Guard rail: branch protection
 
@@ -27,7 +27,7 @@ Now we can safely work with our code without being afraid of pushing unwanted ch
 
 ## Lab 4b - Fixing a Bug
 
-You are asked to fix a bug in the GloboTickets application. The special offer discount percentage is wrong and it needs to be fixed.
+You are asked to fix a bug in the GloboTicket application. The special offer discount percentage is wrong and it needs to be fixed.
 
 ### Steps
 
