@@ -1,4 +1,4 @@
-## Lab 3a - Fixing a bug
+## Lab 4a - Fixing a bug
 
 You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat as your assistant.
 
@@ -27,7 +27,7 @@ In the `EventRepository` class, there is a method that randomly applies a discou
 - Validate that the CI pipeline succeeds
 - Complete the PR
 
-## Lab 3b - Refactoring code for a new feature
+## Lab 4b - Refactoring code for a new feature
 
 The GloboTicket product owner asks your team to develop a back-office application for managing the list of artists. Your architect has already scaffolded an API Controller for CRUD (Create, Read, Update, Delete) operations on the `Artist` entity: the `ArtistController`.
 
