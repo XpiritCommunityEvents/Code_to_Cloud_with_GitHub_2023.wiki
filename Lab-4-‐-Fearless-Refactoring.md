@@ -1,6 +1,7 @@
 ## Lab 4a - Fixing a Bug
 
 ### Objective
+
 You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat as your assistant.
 
 ### Steps
@@ -21,7 +22,7 @@ You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat
 
 9. Commit the changes to your feature branch.
 
-**Questions**:
+❓ **Questions**:
 
 - Should this be one commit?
 - Which GitMoji or _conventional commit notation_ would you use in the comment?
@@ -47,21 +48,22 @@ The GloboTicket product owner asks your team to develop a back-office applicatio
 
 You need to add methods for getting a single `Artist` by ID and for deleting an `Artist` by ID.
 
-**Questions**:
+❓ **Questions**:
 
 - Does it make sense to add them to `IEventRepository`? Why (not)? Does it make sense to keep methods for managing artists for a back-office application in the same interface as those for reading events for the webshop? Think about the _Single Responsibility_ and _Interface Segregation_ principles in SOLID.
 
 3. Introduce a new interface `IManageArtists`.
 4. Redesign the `IManageArtists` and `IEventRepository` interfaces so that you can implement the use case for managing artist data whilst tidying up the existing code.
 
-**Implementation**:
+❓ **Questions**:
 
-5. Can the implementation still be in `EventRepository`? Why? Why not?
+- Can the implementation still be in `EventRepository`? Why? Why not?
+
 6. According to your design senses, implement the new methods in a suitable class (you can suffice with a default `throw new NotImplementedException()` implementation.
 7. Wire up the new interface and its implementing class in the `Program.cs` of the `catalog` service.
 8. Consume the interface from the `ArtistController`.
 
-**Questions**:
+❓ **Questions**:
 
 - How has the code improved with your refactoring as part of introducing this new feature?
 - Should this be one commit?
