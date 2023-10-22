@@ -3,6 +3,8 @@
 ### Objective
 You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat as your assistant.
 
+### Steps
+
 **Guard Rail**: First, set up a feature branch for this bugfix named `feature/fix-discount`.
 
 1. Navigate to the `EventRepository`.
@@ -33,6 +35,8 @@ You need to fix a bug in the GloboTickets application, using GitHub CoPilot Chat
 ### Objective
 
 The GloboTicket product owner asks your team to develop a back-office application for managing the list of artists. Your architect has already scaffolded an API Controller for CRUD (Create, Read, Update, Delete) operations on the `Artist` entity: the `ArtistController`.
+
+### Steps
 
 **Guard Rail**: First, set up a feature branch for this bugfix named `feature/artist-management-api`.
 
