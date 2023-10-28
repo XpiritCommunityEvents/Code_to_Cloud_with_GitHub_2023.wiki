@@ -54,12 +54,12 @@ In the files section of your Codespace, navigate to the `.devcontainer` folder a
 To install additional features in the container itself, follow these steps:
 
 1. Open the command bar by pressing `CTRL-P`. (You can also click the name of the Codespace in the left bottom corner to get the command bar)
-2. Type `>` in the command bar and choose `Codespaces: Add devcontainer configuration files...`.
+2. Type `>` in the command bar and choose `Codespaces: Add dev container configuration files...`.
 3. Select `Modify your existing configuration`.
 4. Choose `Azure CLI`.
 
 ## Step 9: Save and Rebuild
-After making the necessary changes to your devcontainer configuration, follow these final steps:
+After making the necessary changes to your dev container configuration, follow these final steps:
 
 1. Save the `devcontainer.json` file.
 2. Commit the changes to your repository.
