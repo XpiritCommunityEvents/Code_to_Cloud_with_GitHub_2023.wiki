@@ -1,4 +1,4 @@
-# Lab 2
+# Lab 99
 
 # Objective
 In this Hands-On Lab, you will create a GitHub Actions workflow for building and releasing web applications. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
