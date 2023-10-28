@@ -20,110 +20,110 @@ In this Hands-On Lab, you will create a GitHub Actions workflow for building and
    - Choose the link "set up a workflow yourself"
    - Create a workflow name and give permissions to the workflow to access the API
 
-     ```yaml
-     name: "create-and-release-web-apps"
-     permissions:
-       actions: write
-       packages: write
-       contents: write
+```yaml
+name: "create-and-release-web-apps"
+permissions:
+   actions: write
+   packages: write
+   contents: write
+```
 
-    ```
+- Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually.
 
-    - Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually.
-
-     ```yaml
-
-     on:
-       push:
-         branches: ["main"]
-       workflow_dispatch:
-
-    ```
+```yaml
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+```
     
-    - Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. The job runs tasks to clone the repo on the build agent, install some helper tools and  determine the version. 
-    - Try to find the action in the marketplace and add it to the workflow manually as well
+- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. The job runs tasks to clone the repo on the build agent, install some helper tools and  determine the version. 
+- Try to find the action in the marketplace and add it to the workflow manually as well
 
-     ```yaml
+```yaml
+jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v3
+          with:
+            fetch-depth: 0
 
-     jobs:
-         build:
-           runs-on: ubuntu-latest
-           steps:
-             - name: Checkout repository
-               uses: actions/checkout@v3
-               with:
-                 fetch-depth: 0
+        - name: Install GitVersion
+          uses: gittools/actions/gitversion/setup@v0.10.2
+          with:
+            versionSpec: '5.x'
 
-             - name: Install GitVersion
-               uses: gittools/actions/gitversion/setup@v0.10.2
-               with:
-                 versionSpec: '5.x'
+        - name: Determine Version
+          id: gitversion
+          uses: gittools/actions/gitversion/execute@v0.10.2
 
-             - name: Determine Version
-               id: gitversion
-               uses: gittools/actions/gitversion/execute@v0.10.2
-
-             - name: Set up .NET Core
-               uses: actions/setup-dotnet@v3
-               with:
-                 dotnet-version: 6.0.x
-     ```
+        - name: Set up .NET Core
+          uses: actions/setup-dotnet@v3
+          with:
+            dotnet-version: 6.0.x
+```
 
 ### Step 4: Define Build Steps (Part 1)
-   - Continue adding the following steps to the YAML configuration to define the build process for your web applications. This part includes steps for building the `frontend`, `catalog`, and `ordering` projects.
 
-     ```yaml
-             - name: Build with dotnet (Frontend)
-               run: dotnet build frontend/frontend.csproj --configuration Release
+- Continue adding the following steps to the YAML configuration to define the build process for your web applications. This part includes steps for building the `frontend`, `catalog`, and `ordering` projects.
 
-             - name: Publish with dotnet (Frontend)
-               run: dotnet publish frontend/frontend.csproj -c Release
+```yaml
+   - name: Build with dotnet (Frontend)
+     run: dotnet build frontend/frontend.csproj --configuration Release
 
-             - name: Build with dotnet (Catalog)
-               run: dotnet build catalog/catalog.csproj --configuration Release
+   - name: Publish with dotnet (Frontend)
+     run: dotnet publish frontend/frontend.csproj -c Release
 
-             - name: Publish with dotnet (Catalog)
-               run: dotnet publish catalog/catalog.csproj -c Release
-     ```
+   - name: Build with dotnet (Catalog)
+     run: dotnet build catalog/catalog.csproj --configuration Release
+
+   - name: Publish with dotnet (Catalog)
+     run: dotnet publish catalog/catalog.csproj -c Release
+```
 
 ### Step 5: Define Build Steps (Part 2)
-   - Continue adding the following steps to the YAML configuration to define the build process for the `ordering` project and create zip artifacts. These artifacts will be used for deployment and can also be assigned to a GitHub release.
 
-     ```yaml
-             - name: Build with dotnet (Ordering)
-               run: dotnet build ordering/ordering.csproj --configuration Release
+- Continue adding the following steps to the YAML configuration to define the build process for the `ordering` project and create zip artifacts. These artifacts will be used for deployment and can also be assigned to a GitHub release.
 
-             - name: Publish with dotnet (Ordering)
-               run: dotnet publish ordering/ordering.csproj -c Release
+```yaml
+   - name: Build with dotnet (Ordering)
+     run: dotnet build ordering/ordering.csproj --configuration Release
 
-             - name: Zip artifact for deployment
-               run: |
-                 zip ordering.zip ordering/bin/Release/net6.0/publish/* -r
-                 zip catalog.zip catalog/bin/Release/net6.0/publish/* -r
-                 zip frontend.zip frontend/bin/Release/net6.0/publish/* -r
-     ```
+   - name: Publish with dotnet (Ordering)
+     run: dotnet publish ordering/ordering.csproj -c Release
+
+   - name: Zip artifact for deployment
+     run: |
+       zip ordering.zip ordering/bin/Release/net6.0/publish/* -r
+       zip catalog.zip catalog/bin/Release/net6.0/publish/* -r
+       zip frontend.zip frontend/bin/Release/net6.0/publish/* -r
+```
 
 ### Step 6: Create a GitHub Release
-   - Add the following step to the YAML configuration to create a GitHub release with the version provided by the package push:
 
-     ```yaml
-             - name: Create a release with version provided by package push
-               uses: softprops/action-gh-release@v1
-               with:
-                 token: "${{ secrets.EXTENDED_ACCESSTOKEN }}"
-                 tag_name: "v${{ env.GitVersion_SemVer }}"
-                 generate_release_notes: true
-                 files: |
-                   ordering.zip
-                   catalog.zip
-                   frontend.zip
-     ```
+- Add the following step to the YAML configuration to create a GitHub release with the version provided by the package push:
+
+```yaml
+   - name: Create a release with version provided by package push
+     uses: softprops/action-gh-release@v1
+     with:
+       token: "${{ secrets.EXTENDED_ACCESSTOKEN }}"
+       tag_name: "v${{ env.GitVersion_SemVer }}"
+       generate_release_notes: true
+       files: |
+         ordering.zip
+         catalog.zip
+         frontend.zip
+```
 
 ### Step 7: Save and Commit
-   - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 
+- After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 
 ## Generating a Personal Access Token
+
 Generating a Personal Access Token (PAT) with the right permissions in GitHub is a common task to enable actions like accessing repositories, creating releases, or performing other tasks programmatically. Here are the steps to generate a PAT with the necessary permissions:
 
 - Log in to your GitHub account if you haven't already.
@@ -152,7 +152,7 @@ Generating a Personal Access Token (PAT) with the right permissions in GitHub is
    - **Token name**: Enter a name for your token to help you identify its purpose.
    - **Expiration**: You can set an expiration date for added security, or you can leave it empty for no expiration (use this option carefully).
    - **Select scopes**: Here's where you grant permissions to the token. You can select the specific permissions that match your needs. Select "actions", "contents" and "packages". All "Read and write"
-   - 
+
 **Step 7: Generate the Token**
 
 - After configuring the token, scroll down to the bottom of the page and click the "Generate token" or "Create token" button.
@@ -169,22 +169,26 @@ Generating a Personal Access Token (PAT) with the right permissions in GitHub is
 - Remember to follow best practices for securely managing secrets in your projects.
 
 ## Setting up the secrets
+
 Now that we have setup the workflow, we need to add a GitHub Secret to be able to access the GitHub API's. In the next steps we are creating a a Personal Access Token and a GitHub Secret that is used by the workflow. 
 
 ### Step 1: Access Repository Settings
    - In your repository, find the "Settings" tab, typically located on the right-hand side, below the repository's name.
 
 ### Step 2: Access Secrets
-   - Within the "Settings" tab, you'll see a sidebar on the left. Scroll down and find the "Secrets" or "Secrets & Encryptions" option. Click on it to access the repository's secrets management.
+
+- Within the "Settings" tab, you'll see a sidebar on the left. Scroll down and find the "Secrets" or "Secrets & Encryptions" option. Click on it to access the repository's secrets management.
 
 ### Step 3: Add a New Secret
-   - On the "Secrets" page, you'll see a list of existing secrets if any. To add a new secret, click on the "New repository secret" or similar button.
+
+- On the "Secrets" page, you'll see a list of existing secrets if any. To add a new secret, click on the "New repository secret" or similar button.
 
 ### Step 4: Define the Secret Name and Value
-   - A dialog or form will appear for you to define the secret:
-     - **Name**: Enter the name of your secret. In this case, it should be `EXTENDED_ACCESSTOKEN` (or any name you want to use).
-     - **Value**: Enter the Personal Access Token you generated in the previous steps and add the value.
+- A dialog or form will appear for you to define the secret:
+  - **Name**: Enter the name of your secret. In this case, it should be `EXTENDED_ACCESSTOKEN` (or any name you want to use).
+  - **Value**: Enter the Personal Access Token you generated in the previous steps and add the value.
 
 ### Step 5: Save the Secret
-   - After entering the secret name and value, click the "Add secret" or "Save secret" button to save the secret to your repository.
+
+- After entering the secret name and value, click the "Add secret" or "Save secret" button to save the secret to your repository.
 
