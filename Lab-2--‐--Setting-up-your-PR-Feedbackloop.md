@@ -1,7 +1,8 @@
 # Lab 2
 
 # Objective
-In this Hands-On Lab, you will create a GitHub Actions workflow for building and testing your application in order to obtain a fast feedback loop in your developer workflow. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
+
+In this Hands-On Lab, you will create a GitHub Actions workflow for building and testing your application in order to obtain a fast feedback loop in your developer workflow. You will navigate to your own GitHub repo, access the `Actions` tab, and build the workflow step by step using the GitHub Marketplace actions.
 
 ## Steps
 
@@ -27,7 +28,7 @@ permissions:
   contents: read
 ```
 
-- Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually. Also notice the branch filter. This states that only branches that are created under the `feature\` folder will be triggered
+- Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually. Also notice the branch filter. This states that only branches that are created under the `feature/` folder will be triggered
 
 ```yaml
 
@@ -68,7 +69,7 @@ jobs:
 ```
 
 ### Step 4: Run tests
-- Run tests to validate your Pull Request. Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the $GITHUB_STEP_SUMMARY variable.
+- Run tests to validate your Pull Request. Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the `$GITHUB_STEP_SUMMARY` variable.
 
 ```yaml
 - name: Test
@@ -78,10 +79,10 @@ jobs:
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
 ```
 
-Now we need to test the build. 
+Now we need to test the build.
 
 ## Step 5: Create a New Branch
-   - In your repository on GitHub, click on the "Branch" dropdown and  Type `feature/yourhandle` in the "Find or create a branch" field.
+   - In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
    - Click "Create branch: feature/yourhandle" to create a new branch.
 
 ## Step 6: Make a Change in the Code
@@ -99,16 +100,16 @@ Now we need to test the build.
    - Click on the "Settings" tab, located on the right-hand side of your repository's menu.
 
 ## Step 10: Add Branch Protection Rule
-   - In the left sidebar, click on "Branches."
+   - In the left sidebar, click on "Branches".
    - Under the "Branch protection rules" section, click the "Add branch protection rule" button.
 
 ## Step 11: Configure Branch Protection Rule for `main`
    - In the "Branch name pattern" field, type `main`.
-   - Uncheck "Require a pull request before merging."
-   - Uncheck "Require approvals."
+   - Uncheck "Require a pull request before merging".
+   - Uncheck "Require approvals".
 
 ## Step 12: Require Status Checks
-   - Check "Require status checks to pass before merging."
+   - Check "Require status checks to pass before merging".
    - In the search box, type `fastfeedback` (assuming this is the name of the job you want to use as a status check).
    - Select the `fastfeedback` job from the search results.
 
