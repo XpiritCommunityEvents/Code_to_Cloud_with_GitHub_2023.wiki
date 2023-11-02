@@ -22,6 +22,7 @@ In this Hands-On Lab, you will learn how to navigate GitHub, create a new file, 
      - Where you work
      - Your preferred working conditions
      - Use Emoji to make it fun!
+     - Draw some inspiration from the [Markdown Cheatsheet](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) or [About GitHub Markdown](https://github.com/wulfland/AccelerateDevOps/issues/232) and spice it up
 
 5. **Save the file and create a new branch:**
    - Scroll down to the "Commit new file" section.
