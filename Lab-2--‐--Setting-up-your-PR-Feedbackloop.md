@@ -73,7 +73,7 @@ jobs:
 
 ```yaml
 - name: Test
-  run: dotnet test --logger "liquid.md;logfilename=testResults.md" 
+  run: dotnet test --logger "liquid.md;logfilename=testResults.md" --no-build
 - name: Output the results to the actions jobsummary
   if: always()
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
