@@ -1,5 +1,3 @@
-# HOL 3 - Setting up a Codespace
-
 ## Objective
 
 The objective of this Hands-On Lab is to set up a Codespace for your repository with specific extensions and configurations.
