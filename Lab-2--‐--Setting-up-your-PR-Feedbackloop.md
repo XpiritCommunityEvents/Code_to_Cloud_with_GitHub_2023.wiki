@@ -81,49 +81,49 @@ jobs:
 
 Now we need to test the build.
 
-## Step 5: Create a New Branch
+### Step 5: Create a New Branch
    - In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
    - Click "Create branch: feature/yourhandle" to create a new branch.
 
-## Step 6: Make a Change in the Code
+### Step 6: Make a Change in the Code
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
 
-## Step 7: Commit the Changes
+### Step 7: Commit the Changes
    - In the edit mode, make your desired changes to the file, provide a descriptive comment in the "Commit changes" text box, and click the "Commit changes" button to save your changes to the branch.
 
-## Step 8: Build triggers
+### Step 8: Build triggers
    - After committing, you'll see a message indicating that your branch has been updated. If everything went well, your build is already running.
    - Check this in the actions tab.
 
-## Step 9: Go to Repository Settings
+### Step 9: Go to Repository Settings
    - Navigate to your GitHub repository.
    - Click on the "Settings" tab, located on the right-hand side of your repository's menu.
 
-## Step 10: Add Branch Protection Rule
+### Step 10: Add Branch Protection Rule
    - In the left sidebar, click on "Branches".
    - Under the "Branch protection rules" section, click the "Add branch protection rule" button.
 
-## Step 11: Configure Branch Protection Rule for `main`
+### Step 11: Configure Branch Protection Rule for `main`
    - In the "Branch name pattern" field, type `main`.
    - Uncheck "Require a pull request before merging".
    - Uncheck "Require approvals".
 
-## Step 12: Require Status Checks
+### Step 12: Require Status Checks
    - Check "Require status checks to pass before merging".
    - In the search box, type `fastfeedback` (assuming this is the name of the job you want to use as a status check).
    - Select the `fastfeedback` job from the search results.
 
-## Step 13: Save the Configuration
+### Step 13: Save the Configuration
    - Scroll down and click the "Create" or "Save changes" button to save the branch protection rule.
 
 Now, the `main` branch in your repository has branch protection rules configured. Pull requests to this branch will require the `fastfeedback` job to be successful before they can be completed.
 
-## Step 14: Test Branch protection
+### Step 14: Test Branch protection
    - Make a new change in a new branch under the `feature/` folder.
    - Create a "Pull request" from this change
    - Review the changes in the pull request, and chech that the build has run
 
-## Step 15: Merge the Pull Request
+### Step 15: Merge the Pull Request
    - If the build and tests succeed, click the "Merge pull request" button.
    - Provide a comment if necessary.
    - Confirm the merge.
