@@ -1,4 +1,4 @@
-# Lab 1
+# Lab 1.1
 
 ## Objective
 In this Hands-On Lab, you will learn how to navigate GitHub, create a new file, describe yourself, create a branch, open a Pull Request, and collaborate with others.
