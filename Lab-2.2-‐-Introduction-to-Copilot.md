@@ -60,7 +60,7 @@ Can you explain the selected file?
 Can you create unit tests for the selected file?
 ```
 
-## Interaction 3 (Fix This)
+### Interaction 3 (Fix This)
 
 1. Open `catalog/Repositories/EventRepository.cs`
 2. Add some wrong code:
@@ -77,7 +77,7 @@ Can you create unit tests for the selected file?
 
 3. Right click, `CoPilot -> Fix This`
 
-## Interaction 4 (Generate Docs)
+### Interaction 4 (Generate Docs)
 
 1. Select a piece of code
 2. Right click, `CoPilot -> Generate Docs`
