@@ -1,4 +1,4 @@
-Welcome to the labs section of the "Code to Cloud with GitHub" workshop, an interactive hands-on learning experience led by [Marcel de Vries](https://github.com/vriesmarcel), [René van Osnabrugge](https://github.com/renevanosnabrugge), and [Roy Cornelissen](https://github.com/roycornelissen).
+Welcome to the lab section of the "Code to Cloud with GitHub" workshop, an interactive hands-on learning experience led by [Marcel de Vries](https://github.com/vriesmarcel), [René van Osnabrugge](https://github.com/renevanosnabrugge), and [Roy Cornelissen](https://github.com/roycornelissen).
 
 Join us for a full-day hands-on workshop exploring the exciting world of GitHub and Azure.
 
