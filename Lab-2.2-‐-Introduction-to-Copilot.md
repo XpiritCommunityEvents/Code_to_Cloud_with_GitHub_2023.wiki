@@ -65,7 +65,7 @@ Can you create unit tests for the selected file?
 1. Open `catalog/Repositories/EventRepository.cs`
 2. Add some wrong code:
 
-Note the incorrect `a.Id == name`
+> Note the incorrect `a.Id == name`, which is deliberately put in there
 
 ```
     public Task<Artist> GetArtistsByName(string name)
