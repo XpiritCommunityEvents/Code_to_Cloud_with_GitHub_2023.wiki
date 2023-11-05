@@ -40,7 +40,7 @@ In this Hands-On Lab, you will learn how to navigate GitHub, create a new file, 
    - If your PR is approved, a copy of this repository will be automatically created under your own name.
 
 8. **Check out this repository:**
-   - Once your PR is approved, you can check out the newly created repository in your organization: `https://github.com/XpiritCommunityEvents/[yourhandle]`.
+   - Once your PR is approved, you can check out the newly created repository under the `XpiritCommunityEvents` organization: `https://github.com/XpiritCommunityEvents/[yourhandle]`.
 
 ## Bonus
 
