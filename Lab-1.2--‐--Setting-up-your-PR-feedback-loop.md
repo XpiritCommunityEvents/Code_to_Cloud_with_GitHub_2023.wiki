@@ -2,7 +2,7 @@
 
 # Objective
 
-In this Hands-On Lab, you will create a GitHub Actions workflow for building and testing your application in order to obtain a fast feedback loop in your developer workflow. You will navigate to your own GitHub repo, access the `Actions` tab, and build the workflow step by step using the GitHub Marketplace actions.
+In this Hands-On Lab, you will create a GitHub Action workflow that is used for future branches to be validated, before they are allowed to be merged to the main branch. You will set up the branch protection, to ensure only reviewed code is admitted to the main branch. The GitHub Actions workflow you create will build and test your application to give you fast feedback in your developer workflow. You will do all this work on a repo that is created for you based on your work in the previous lab. You should be able to work on a repo https://github.com/XpiritCommunityEvents/<yourhandle>. If this is not the case, please ask your instructor to help you to check where your repo is.
 
 ## Steps
 
