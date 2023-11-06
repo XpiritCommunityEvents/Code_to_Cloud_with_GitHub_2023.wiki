@@ -1,5 +1,3 @@
-# Lab 1.2 Setting up a Pull Request Validation Build
-
 # Objective
 
 In this Hands-On Lab, you will create a GitHub Action workflow that is used for future branches to be validated, before they are allowed to be merged to the main branch. You will set up the branch protection, to ensure only reviewed code is admitted to the main branch. The GitHub Actions workflow you create will build and test your application to give you fast feedback in your developer workflow. You will do all this work on a repo that is created for you based on your work in the previous lab. You should be able to work on your own repository in our organization (https://github.com/XpiritCommunityEvents/attendeec2c-[yourhandle]). If this is not the case, please ask your instructor to help you to check where your repo is.
