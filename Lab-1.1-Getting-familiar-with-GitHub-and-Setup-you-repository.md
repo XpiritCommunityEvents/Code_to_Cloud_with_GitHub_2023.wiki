@@ -1,5 +1,3 @@
-# Lab 1.1 Getting familiar with GitHub and Setup you repository
-
 ## Objective
 
 In this Hands-On Lab, you will learn how to navigate GitHub, create a new issue and obtain your own GitHub repo with the code for these hands-on labs. You will be working on your own repo in the following labs.
