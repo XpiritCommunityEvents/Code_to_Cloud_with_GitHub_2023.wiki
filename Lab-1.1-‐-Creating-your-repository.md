@@ -1,4 +1,4 @@
-# Lab 1.1
+# Lab 1.1 Getting familiar with GitHub and Setup you repository
 
 ## Objective
 
@@ -7,28 +7,39 @@ In this Hands-On Lab, you will learn how to navigate GitHub, create a new issue 
 > We recommend that you keep a tab open with this Wiki at all times, and perform the steps below in a separate tab or browser window.
 
 ## Steps
-1. **Navigate to this repository:**
-   - Go to [https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/](https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/)
+1. **Find the right repository and create an issue**
+In order to go through the hands-on labs, you will need your own repository. This way, you can freely explore and try out new things without fearing that you will break things for other people.
 
-2. **In the top menu, click Issues**
+We have created a [template repository](https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/) in our Xpirit Communities organization. This organization is a GitHub Enterprise organization with all features enabled. In the following steps, we will create a copy of the repository for you. This copy, which will still exist in our Xpirit Communities organization, will be called `attendeec2c-<YourGitHubHandle>`. All the rest of the exercises will be done in this repository. 
+
+Next to the GitHub Repo that will be created for you, an Azure AAD account will also be created on our Azure Subscription, and a dedicated resource group, where you can deploy your Azure Resources later on in this workshop.
+
+To get you repository and Azure environment created, you need to create an issue in our [template repository](https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/). 
+
+   - Go to [https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/](https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/)
+   - In the top menu, click Issues
    - Click on the green `New ssue` button on the right
    - Give it a title and give a brief introduction of yourself in the description
    - Mention `@renevanosnabrugge`, `@vriesmarcel`, and/or `@roycornelissen` in the description.
+   - Set a label on the issue `signup`
    - Click `Submit new issue`
 
-3. **Wait for your issue to be closed**
-   - Your moderators will monitor the incoming issues and close them
-   - By closing them, a GitHub workflow will provision a copy of the repo for you to work on and Azure resources where you will deploy your applications.
+2. **Wait for your issue to be closed**
+Your moderators will monitor the incoming issues and close them. By closing them, a GitHub workflow will provision a copy of the repo for you to work on and Azure resources where you will deploy your applications.
+
+The workflow will create a repository called `attendeec2c-<YourGitHubHandle>` in our organization. It will give your user admin rights to this repository, and it will create an Azure AAD account called the same as your GitHub handle.
+
+If you are interested in what this workflow does, navigate to the .github/workflows folder and open the workflow file `provision-env.yml`
 
 4. **Accept your invitation**
    - After your repository has been provisioned, you should receive an invitation in your inbox. It will be in your email and also in the notifications (📥 icon top right, next to your profile picture).
-   - Accept the invitation labeled `Invitation to join XpiritCommunityEvents/[yourhandle] from ...`
+   - Accept the invitation labeled `Invitation to join XpiritCommunityEvents/attendeec2c-[yourhandle] from ...`
 
 By clicking the `Accept invitation` button, you will be granted `Admin` permissions to your own repo and you will navigate to its homepage. Your repository can be found at: `https://github.com/XpiritCommunityEvents/[yourhandle]`.
 
 Browse around in your repository for a bit to get familiar with its structure.
 
-## Bonus: Create your own GitHub profile
+## Recommended Bonus: Create your own GitHub profile
 
 - Create a new repository called '[yourhandle]' in your own GitHub account.
 
