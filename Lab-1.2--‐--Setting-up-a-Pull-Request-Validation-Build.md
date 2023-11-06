@@ -4,7 +4,7 @@ In this Hands-On Lab, you will create a GitHub Action workflow that is used for 
 
 ## Steps
 
-### Step 1: Navigate to Your GitHub Repo & Setup workflow
+### Step 1: :compass: Navigate to Your GitHub Repo & Setup workflow
 We are going to setup a new GitHub Actions Workflow from scratch. For that we need to go to your repository and create a new action workflow :rocket:. 
 
    - Open your web browser and go to your repo in the Xpirit Communities organization https://github.com/XpiritCommunityEvents/attendeec2c-[yourhandle]
@@ -16,7 +16,7 @@ We are going to setup a new GitHub Actions Workflow from scratch. For that we ne
    - Create a new workflow by pressing the button "New Workflow"
    - Choose the link "set up a workflow yourself"
 
-### Step 2: Setting up the permissions and the build
+### Step 2: :hammer_and_pick: Setting up the permissions and the build
 Now we need to setup the workflow. This workflow consists of setting up some meta information, permissions, triggers and the steps that need to be executed
 
 - We start with creating a workflow name and giving permissions to the workflow to access the API
@@ -68,7 +68,7 @@ jobs:
       run: dotnet add unittests/unittests.csproj  package LiquidTestReports.Markdown
 ```
 
-### Step 3: Run tests
+### Step 3: :test_tube: Run tests
 When you set up a workflow to validate your build, it is usually not enought to just build your code. You might also want to run a number of tests as part of your build to test if everything still works and if no new issues :beetle: are introduced. To add tests and see the results of these tests in your build output, you can add the following actions to your workflow.
 
 - Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the `$GITHUB_STEP_SUMMARY` variable.
@@ -81,7 +81,7 @@ When you set up a workflow to validate your build, it is usually not enought to 
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
 ```
 
-### Step 4: Create a New Branch
+### Step 4: :deciduous_tree: Create a New Branch
 Now that we have created a build that can be used to test the changes we have made to our code base, we want to do this as part of every change a developer makes. The way to do this within GitHub is to start working with Pull Request. As part of a Pull Request (PR), you can also run automated builds t check a number of things for you. 
 A PR is always done on top of a branch. In order to test our build, we need to create a new branch, file a PR and test if it works.
 
@@ -90,7 +90,7 @@ A PR is always done on top of a branch. In order to test our build, we need to c
 
 > Note the trigger that we have setup in Step 2. There we point to the feature branch in the format `feature\*`. This means that the build will run on every push on branches under the `feature` folder.
 
-### Step 5: Make changes to the code
+### Step 5: :woman_technologist: Make changes to the code
 Now that we have created a branch, we need to make a change to make sure the build will be triggered.
 
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
@@ -98,7 +98,7 @@ Now that we have created a branch, we need to make a change to make sure the bui
    - After committing, you'll see a message indicating that your branch has been updated. If everything went well, your build is already running.
    - Check this in the actions tab.
 
-### Step 6: Go to Repository Settings
+### Step 6: :gear: Go to Repository Settings
 Your build is now running on every push on a branch located in the `feature` folder. This is all great, but we can still make changes directly to the <kbd>main</kbd> branch. It would be better if we can enforce that all developers create a branch first and merge all changes to the <kbd>main</kbd> branch from that branch. We can do that by creating branch protection rules.
 
    - Navigate to your GitHub repository.
@@ -115,7 +115,7 @@ Your build is now running on every push on a branch located in the `feature` fol
 
 Now, the <kbd>main</kbd> branch in your repository has branch protection rules configured. Pull requests to this branch will require the `fastfeedback` job to be successful before they can be completed.
 
-### Step 7: Test Branch protection
+### Step 7: :white_check_mark: Test Branch protection
 Now, let's validate :white_check_mark: if everything works as configured.
    - First try to change a file directly in the main branch. When you try to save that, what happens?
    - Make a new change in a new branch under the `feature/` folder.
