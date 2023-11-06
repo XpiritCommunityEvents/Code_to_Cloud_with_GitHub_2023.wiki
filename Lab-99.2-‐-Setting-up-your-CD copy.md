@@ -1,20 +1,21 @@
-# Lab 99
+# Lab 99.2 Setting up CI/CD
 
 # Objective
 In this Hands-On Lab, you will create a GitHub Actions workflow for building and releasing web applications. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
 
 ## Steps
 
-### Step 1: Navigate to Your GitHub Repo
+### Step 1: :compass: Navigate to the actions page
+
    - Open your web browser and go to [GitHub](https://github.com/yourhandle)
    - Log in to your GitHub account if not already logged in.
    - On the GitHub dashboard, locate and click on your repository's name to navigate to your repository.
-
-### Step 2: Navigate to the Actions Tab
    - In your repository, look for the "Actions" tab near the top menu.
    - Click on the "Actions" tab to access the GitHub Actions page for your repository.
 
-### Step 3: Build the YAML Configuration
+### Step 2: :toolbox: Build the YAML Configuration
+We are going to set up a new Actions workflow to build and deploy code.
+
    - Inside the GitHub Actions page, you will build the workflow step by step using GitHub Marketplace actions.
    - Create a new workflow by pressing the button "New Workflow"
    - Choose the link "set up a workflow yourself"
@@ -65,7 +66,8 @@ jobs:
             dotnet-version: 6.0.x
 ```
 
-### Step 4: Define Build Steps (Part 1)
+### Step 3: :building_construction: Define Build Steps 
+Now we need to build the dotnet codebase and publish them.
 
 - Continue adding the following steps to the YAML configuration to define the build process for your web applications. This part includes steps for building the `frontend`, `catalog`, and `ordering` projects.
 
@@ -81,18 +83,22 @@ jobs:
 
    - name: Publish with dotnet (Catalog)
      run: dotnet publish catalog/catalog.csproj -c Release
-```
 
-### Step 5: Define Build Steps (Part 2)
-
-- Continue adding the following steps to the YAML configuration to define the build process for the `ordering` project and create zip artifacts. These artifacts will be used for deployment and can also be assigned to a GitHub release.
-
-```yaml
    - name: Build with dotnet (Ordering)
      run: dotnet build ordering/ordering.csproj --configuration Release
 
    - name: Publish with dotnet (Ordering)
      run: dotnet publish ordering/ordering.csproj -c Release
+```
+
+
+### Step 4: :package: Create deployment zip file
+Now that the codebase has been built, we can create a zip file of the files that can be published to Azure.
+
+- Continue adding the following steps to the YAML configuration to define the build process for the `ordering` project and create zip artifacts. These artifacts will be used for deployment and can also be assigned to a GitHub release.
+
+```yaml
+
 
    - name: Zip artifact for deployment
      run: |
@@ -101,7 +107,10 @@ jobs:
        zip frontend.zip frontend/bin/Release/net6.0/publish/* -r
 ```
 
-### Step 6: Create a GitHub Release
+### Step 5: :rotating_light: Create a GitHub Release
+To maintain the version and keep this as an administration we can create a GitHub Release. A GitHub release is used to package and distribute a specific version of a software project or codebase.
+
+We can do that manually but we can also use the GitHub API to do that for us. 
 
 - Add the following step to the YAML configuration to create a GitHub release with the version provided by the package push:
 
@@ -118,7 +127,7 @@ jobs:
          frontend.zip
 ```
 
-### Step 7: Save and Commit
+### Step 6: :floppy_disk: Save and Commit
 
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 
