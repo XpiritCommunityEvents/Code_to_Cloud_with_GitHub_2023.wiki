@@ -17,9 +17,13 @@ To get you repository and Azure environment created, you need to create an issue
    - Go to [https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/](https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/)
    - In the top menu, click `Issues`
    - Click on the green `New ssue` button on the right
+   - Open a new issue from the 'Signup' template by clicking the 'Get Started' Button or the `Open a blank issue` link. 
+
+   ![](./images/newissue.png) 
+
+   - When you use the Signup template, there is already information pre-filled, like Labels, Assignees and some description.
    - Give it a title and give a brief introduction of yourself in the description
    - Mention `@renevanosnabrugge`, `@vriesmarcel`, and/or `@roycornelissen` in the description
-   - Set a label on the issue `signup`
    - Click `Submit new issue`
 
 ### Step 2: Wait for your issue to be closed
