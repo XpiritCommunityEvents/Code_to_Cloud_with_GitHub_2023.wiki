@@ -1,25 +1,27 @@
-# Lab 1.2
+# Lab 1.2 Setting up a Pull Request Validation Build
 
 # Objective
 
-In this Hands-On Lab, you will create a GitHub Action workflow that is used for future branches to be validated, before they are allowed to be merged to the main branch. You will set up the branch protection, to ensure only reviewed code is admitted to the main branch. The GitHub Actions workflow you create will build and test your application to give you fast feedback in your developer workflow. You will do all this work on a repo that is created for you based on your work in the previous lab. You should be able to work on a repo https://github.com/XpiritCommunityEvents/[yourhandle]. If this is not the case, please ask your instructor to help you to check where your repo is.
+In this Hands-On Lab, you will create a GitHub Action workflow that is used for future branches to be validated, before they are allowed to be merged to the main branch. You will set up the branch protection, to ensure only reviewed code is admitted to the main branch. The GitHub Actions workflow you create will build and test your application to give you fast feedback in your developer workflow. You will do all this work on a repo that is created for you based on your work in the previous lab. You should be able to work on your own repository in our organization (https://github.com/XpiritCommunityEvents/attendeec2c-[yourhandle]). If this is not the case, please ask your instructor to help you to check where your repo is.
 
 ## Steps
 
-### Step 1: Navigate to Your GitHub Repo
-   - Open your web browser and go to [GitHub](https://github.com/yourhandle)
+### Step 1: Navigate to Your GitHub Repo & Setup workflow
+We are going to setup a new GitHub Actions Workflow from scratch. For that we need to go to your repository and create a new action workflow :rocket:. 
+
+   - Open your web browser and go to your repo in the Xpirit Communities organization https://github.com/XpiritCommunityEvents/attendeec2c-[yourhandle]
    - Log in to your GitHub account if not already logged in.
    - On the GitHub dashboard, locate and click on your repository's name to navigate to your repository.
-
-### Step 2: Navigate to the Actions Tab
    - In your repository, look for the "Actions" tab near the top menu.
    - Click on the "Actions" tab to access the GitHub Actions page for your repository.
-
-### Step 3: Build the YAML Configuration
    - Inside the GitHub Actions page, you will build the workflow step by step using GitHub Marketplace actions.
    - Create a new workflow by pressing the button "New Workflow"
    - Choose the link "set up a workflow yourself"
-   - Create a workflow name and give permissions to the workflow to access the API
+
+### Step 2: Setting up the permissions and the build
+Now we need to setup the workflow. This workflow consists of setting up some meta information, permissions, triggers and the steps that need to be executed
+
+- We start with creating a workflow name and giving permissions to the workflow to access the API
 
 ```yaml
 name: "compile-and-test"
@@ -28,7 +30,7 @@ permissions:
   contents: read
 ```
 
-- Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually. Also notice the branch filter. This states that only branches that are created under the `feature/` folder will be triggered
+- Then you will add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the <kbd>main</kbd> branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually. Also notice the branch filter. This states that only branches that are created under the `feature/` folder will be triggered
 
 ```yaml
 
@@ -68,8 +70,10 @@ jobs:
       run: dotnet add unittests/unittests.csproj  package LiquidTestReports.Markdown
 ```
 
-### Step 4: Run tests
-- Run tests to validate your Pull Request. Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the `$GITHUB_STEP_SUMMARY` variable.
+### Step 3: Run tests
+When you set up a workflow to validate your build, it is usually not enought to just build your code. You might also want to run a number of tests as part of your build to test if everything still works and if no new issues :beetle: are introduced. To add tests and see the results of these tests in your build output, you can add the following actions to your workflow.
+
+- Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the `$GITHUB_STEP_SUMMARY` variable.
 
 ```yaml
 - name: Test
@@ -79,51 +83,46 @@ jobs:
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
 ```
 
-Now we need to test the build.
+### Step 4: Create a New Branch
+Now that we have created a build that can be used to test the changes we have made to our code base, we want to do this as part of every change a developer makes. The way to do this within GitHub is to start working with Pull Request. As part of a Pull Request (PR), you can also run automated builds t check a number of things for you. 
+A PR is always done on top of a branch. In order to test our build, we need to create a new branch, file a PR and test if it works.
 
-### Step 5: Create a New Branch
    - In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
    - Click "Create branch: feature/yourhandle" to create a new branch.
 
-### Step 6: Make a Change in the Code
+> Note the trigger that we have setup in Step 2. There we point to the feature branch in the format `feature\*`. This means that the build will run on every push on branches under the `feature` folder.
+
+### Step 5: Make changes to the code
+Now that we have created a branch, we need to make a change to make sure the build will be triggered.
+
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
-
-### Step 7: Commit the Changes
    - In the edit mode, make your desired changes to the file, provide a descriptive comment in the "Commit changes" text box, and click the "Commit changes" button to save your changes to the branch.
-
-### Step 8: Build triggers
    - After committing, you'll see a message indicating that your branch has been updated. If everything went well, your build is already running.
    - Check this in the actions tab.
 
-### Step 9: Go to Repository Settings
-   - Navigate to your GitHub repository.
-   - Click on the "Settings" tab, located on the right-hand side of your repository's menu.
+### Step 6: Go to Repository Settings
+Your build is now running on every push on a branch located in the `feature` folder. This is all great, but we can still make changes directly to the <kbd>main</kbd> branch. It would be better if we can enforce that all developers create a branch first and merge all changes to the <kbd>main</kbd> branch from that branch. We can do that by creating branch protection rules.
 
-### Step 10: Add Branch Protection Rule
+   - Navigate to your GitHub repository.
+   - In your GitHub Repositprym, click on the "Settings" tab, located on the right-hand side of your repository's menu.
    - In the left sidebar, click on "Branches".
    - Under the "Branch protection rules" section, click the "Add branch protection rule" button.
-
-### Step 11: Configure Branch Protection Rule for `main`
-   - In the "Branch name pattern" field, type `main`.
+   - In the "Branch name pattern" field, type <kbd>main</kbd>.
    - Uncheck "Require a pull request before merging".
    - Uncheck "Require approvals".
-
-### Step 12: Require Status Checks
    - Check "Require status checks to pass before merging".
    - In the search box, type `fastfeedback` (assuming this is the name of the job you want to use as a status check).
    - Select the `fastfeedback` job from the search results.
-
-### Step 13: Save the Configuration
    - Scroll down and click the "Create" or "Save changes" button to save the branch protection rule.
 
-Now, the `main` branch in your repository has branch protection rules configured. Pull requests to this branch will require the `fastfeedback` job to be successful before they can be completed.
+Now, the <kbd>main</kbd> branch in your repository has branch protection rules configured. Pull requests to this branch will require the `fastfeedback` job to be successful before they can be completed.
 
-### Step 14: Test Branch protection
+### Step 7: Test Branch protection
+Now, let's validate :white_check_mark: if everything works as configured.
+   - First try to change a file directly in the main branch. When you try to save that, what happens?
    - Make a new change in a new branch under the `feature/` folder.
    - Create a "Pull request" from this change
-   - Review the changes in the pull request, and chech that the build has run
-
-### Step 15: Merge the Pull Request
+   - Review the changes in the pull request, and check that the build has run
    - If the build and tests succeed, click the "Merge pull request" button.
    - Provide a comment if necessary.
    - Confirm the merge.
