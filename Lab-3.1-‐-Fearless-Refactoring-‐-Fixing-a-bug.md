@@ -7,7 +7,7 @@ In this lab you are going to use the theory of Fearless refactoring in combinati
 ### Step 1: :beetle: Apply a Bugfix
 You are asked to fix a bug in the GloboTicket application. The special offer discount percentage is wrong and it needs to be fixed.
 
-#### Guard Rail
+#### :safety_vest: Guard Rail
 First, set up a feature branch for this bugfix named `feature/fix-discount`. There are several ways to do this:
 
 - In your IDE: under the `Source Control` tab, open the `Branches` section and create a new branch using the `+` button 
