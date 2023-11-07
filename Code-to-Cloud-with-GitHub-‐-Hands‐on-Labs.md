@@ -1,13 +1,13 @@
 ![](./images/vslive-bg.png)
 
-# Welcome!
+## Welcome! 🎉 
 Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [Marcel de Vries](https://github.com/vriesmarcel), [René van Osnabrugge](https://github.com/renevanosnabrugge), and [Roy Cornelissen](https://github.com/roycornelissen).
 
 In this repository and Wiki, you will find everything you need to participate in and explore the Hands-On Labs that we have created for you. So, join us for a full-day hands-on workshop exploring the exciting world of GitHub and Azure.
 
-### Table of Contents
+## 🔖 Table of Contents
 
-- [Lab 1.1 - Creating your repository](./Lab-1.1-%E2%80%90-Creating-your-repository)
+- [[Lab 1.1 - Creating your repository|Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository]]
 - [Lab 1.2 - Setting up your PR feedback loop](./Lab-1.2--%E2%80%90--Setting-up-your-PR-feedback-loop)
 - [Lab 2.1 - Setting up Codespace](./Lab-2.1--%E2%80%90--Setting-up-Codespace)
 - [Lab 2.2 - Introduction to Copilot](./Lab-2.2-%E2%80%90-Introduction-to-Copilot)
