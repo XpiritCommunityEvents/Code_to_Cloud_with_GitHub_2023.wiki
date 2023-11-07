@@ -9,7 +9,7 @@ In this repository and Wiki, you will find everything you need to participate in
 
 - [[Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository|Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository]]
 - [[Lab 1.2 ‐ Setting up a Pull Request Validation Build|Lab 1.2 ‐ Setting up a Pull Request Validation Build]]
-- [[Lab 2.1 - Setting up Codespace|Lab 2.1 ‐ Setting up Codespace]]
+- [[Lab 2.1 - Setting up Codespace|Lab 2.1 - Setting up Codespace]]
 - [[Lab 2.2 - Introduction to Copilot|Lab 2.2 ‐ Introduction to Copilot]]
 - [[Lab 3.1 - Fearless Refactoring - Fixing a bug|Lab 3.1 ‐ Fearless Refactoring ‐ Fixing a bug]]
 - [[Lab 3.2 - Fearless Refactoring - Implement new feature|Lab 3.2 ‐ Fearless Refactoring ‐ Implement new feature]]
