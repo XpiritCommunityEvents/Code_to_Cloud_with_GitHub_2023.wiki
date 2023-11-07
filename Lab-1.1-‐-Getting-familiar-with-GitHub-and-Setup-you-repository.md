@@ -35,17 +35,17 @@ If you are interested in what this workflow does, navigate to the .github/workfl
 
 ### Step 3: :+1: Accept your invitation
    - After your repository has been provisioned, you should receive an invitation in your inbox. It will be in your email and also in the notifications (📥 icon top right, next to your profile picture).
-   - Accept the invitation labeled `Invitation to join XpiritCommunityEvents/attendeec2c-[yourhandle] from ...`
+   - Accept the invitation labeled `Invitation to join XpiritCommunityEvents/attendeec2c-<YourGitHubHandle> from ...`
 
-By clicking the `Accept invitation` button, you will be granted `Admin` permissions to your own repo and you will navigate to its homepage. Your repository can be found at: `https://github.com/XpiritCommunityEvents/[yourhandle]`.
+By clicking the `Accept invitation` button, you will be granted `Admin` permissions to your own repo and you will navigate to its homepage. Your repository can be found at: `https://github.com/XpiritCommunityEvents/attendeec2c-<YourGitHubHandle>`.
 
 Browse around in your repository for a bit to get familiar with its structure.
 
 ## Recommended Bonus: :bulb: Create your own GitHub profile
 
-- Create a new repository called '[yourhandle]' in your own GitHub account.
+- Create a new repository called '<YourGitHubHandle>' in your own GitHub account.
 
-> Notice that GitHub will say that it is a ✨special ✨ repository that you can use to add a README.md to your GitHub profile.
+> Notice that GitHub will say that it is a ✨special✨ repository that you can use to add a README.md to your GitHub profile.
 
 <img width="731" alt="image" src="https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/assets/641868/fa0d4d09-2b5d-4320-a5f4-6b7bb35a2688">
 
@@ -60,7 +60,4 @@ Browse around in your repository for a bit to get familiar with its structure.
      - Draw some inspiration from the [Markdown Cheatsheet](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) or [About GitHub Markdown](https://github.com/wulfland/AccelerateDevOps/issues/232) and spice it up.
      - Use https://github-emoji-picker.rickstaa.dev/ for some Git Emoji 
      - You can get some inspiration on these pages: https://github.com/wulfland or https://github.com/vriesmarcel
-- Navigate to [github.com/[yourhandle]](https://github.com/yourhandle) and see how it shows up.
-
-
-
+- Navigate to [github.com/<YourGitHubHandle>](https://github.com/<YourGitHubHandle>) and see how it shows up.
