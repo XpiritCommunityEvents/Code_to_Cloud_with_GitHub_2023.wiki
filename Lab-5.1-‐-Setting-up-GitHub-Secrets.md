@@ -1,7 +1,7 @@
 # Lab 5.1 Setting up GitHub Secrets
 
 # Objective
-In this Hands-On Lab, you will create a GitHub Personal Access Token to use the API and store this in a GitHub Secret. 
+In this Hands-On Lab, you will create a GitHub Personal Access Token to use the GitHub API and enable the triggering of other workflows as part of the action. We also set up a secret to authenticate against Azure so we can deploy our application. 
 
 ## Steps
 
@@ -44,5 +44,10 @@ You can now use the PAT in your application or GitHub Actions workflow by includ
   - **Value**: Enter the Personal Access Token you generated in the previous steps and add the value.
 - After entering the secret name and value, click the "Add secret" or "Save secret" button to save the secret to your repository.
 
-Now you can use this secret in your workflows
+You can use this secret in your workflows by referencing ${{secrets.EXTENDED_ACCESSTOKEN}}.
+
+# Create a secret to authenticate against Azure
+
+ ${{ secrets.AZURE_CREDENTIALS }}
+
 
