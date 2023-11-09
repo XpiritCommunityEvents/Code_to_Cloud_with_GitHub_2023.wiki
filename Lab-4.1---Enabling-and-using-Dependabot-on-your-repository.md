@@ -13,7 +13,7 @@ Let's start with enabling the Dependency Scanning features in your repository.
   * Dependabot alerts
   * Dependabot security updates
 
-![Dependabot - Enabling settings](./images/dependabotsettings.PNG)
+![Dependabot - Enabling settings](./images/dependabotsettings.png)
 
 Now you have enabled the Dependabot features.
 
