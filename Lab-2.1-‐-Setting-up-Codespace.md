@@ -5,16 +5,17 @@ The objective of this Hands-On Lab is to get you familiar with GitHub Codespace 
 ## Steps
 
 ### Step 1: :computer: Create a codespace in your repository
-First we are going to create a plain vanilla Codespace that you can use to get familiar. The base image that is used to create a codespace.
+First we are going to create a plain vanilla Codespace that you can use to get familiar. The base image that is used to create a Codespace.
 
-Each codespace you create is hosted by GitHub in a Docker container, running on a virtual machine. You can choose from a selection of virtual machine types, from 2 cores, 8 GB RAM, and 32 GB storage, up to 32 cores, 64 GB RAM, and 128 GB storage.
+Each Codespace you create is hosted by GitHub in a Docker container, running on a virtual machine. You can choose from a selection of virtual machine types, from 2 cores, 8 GB RAM, and 32 GB storage, up to 32 cores, 64 GB RAM, and 128 GB storage.
 
-By default, codespaces are created from an Ubuntu Linux image that includes a selection of popular languages and tools, but you can use an image based on a Linux distribution of your choice and configure it for your particular requirements
+By default, Codespaces are created from an Ubuntu Linux image that includes a selection of popular languages and tools, but you can use an image based on a Linux distribution of your choice and configure it for your particular requirements.
 
 - Navigate to your own repository on the URL https://github.com/XpiritCommunityEvents/attendeec2c-[yourhandle]. 
 - Locate the "Code" tab near the top menu. Next to Codespaces, click the "..." and choose "New with options".
 
    ![Step 2](./images/newwithoptions.png)
+
 - Keep the defaults, but change the machine type to "4-core" and click "Create Codespace".
 
 Your Codespace is being created. After a few minutes, you will be able to see your Codespace in the browser.
@@ -24,11 +25,10 @@ Your Codespace is being created. After a few minutes, you will be able to see yo
 Now that we have a Codespace, we need to make it our own and configure your Codespace to your needs. 
 
 - Go to the extensions tab on the left side and search the marketplace for GitHub Copilot. Install this extension.
-- After installation, stay on the extensions page, and click the "cog" icon. Choose "Add to devcontainer.json".
+- After installation, stay on the extensions page, and click the "cog" (:gear:) icon. Choose "Add to devcontainer.json".
    ![Step 5](./images/addtodevcontainer.png)
 - GitHub Copilot Chat
 - GitHub Actions
-
 
 ### Step 3: :white_check_mark: Verify Extension Installation
 
@@ -36,8 +36,9 @@ Let's make sure that the extensions we added, are indeed added. When you add ext
 
 - In the files section of your Codespace, navigate to the `.devcontainer` folder and open the `devcontainer.json` file. Check under the "extensions" section to ensure that the extensions are added.
 
-```markdown
-	// Add the IDs of extensions you want installed when the container is created.
+> Add the IDs of extensions you want installed when the container is created.
+
+```json
 	"extensions": [
 		"ms-dotnettools.csharp",
 		"ms-vscode.powershell",
@@ -51,13 +52,12 @@ Let's make sure that the extensions we added, are indeed added. When you add ext
 ### Step 4: :cloud: Install addtional tools and features 
 You cannot only add additional extensions, you can also add additional tools and features in the container itself. Because we are going to work with Azure, we want to install the Azure CLI as well. To do this follow these steps:
 
-- Open the command bar by pressing <kbd>CTRL-P</kbd>. (You can also click the name of the Codespace in the left bottom corner to get the command bar)
+- Open the command bar by pressing <kbd>CTRL</kbd>+<kbd>P</kbd>. (You can also click the name of the Codespace in the left bottom corner to get the command bar)
 - Type `>` in the command bar and choose `Codespaces: Add dev container configuration files...`.
 - Select `Modify your existing configuration`.
 - Choose `Azure CLI`.
 - Can you think of more features / tools?
-	- :bulb: Press <kbd>CTRL-P .. ></kbd> and look for `Add Dev container configuration files` | Modify Active configuration and browse the available tools.  
-
+	- :bulb: Press <kbd>CTRL</kbd>+<kbd>P</kbd> and look for `Add Dev container configuration files` | Modify Active configuration and browse the available tools.  
 
 ### Step 5: :floppy_disk: Save and Rebuild
 After making the necessary changes to your dev container configuration, follow these final steps:
