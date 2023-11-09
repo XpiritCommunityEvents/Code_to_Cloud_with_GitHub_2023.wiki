@@ -1,14 +1,6 @@
 ## Objective
 In this Hands-On Lab, you will create a GitHub Actions workflow for building and releasing our applications. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
 
-## VALIDATE WE DO THE FOLLOWING STEPS
-* Build the sources
-* Run the unit tests
-* Add the sem version tasks
-* Create packages that can be installed using zip files (used by azure deploy)
-* Add the create release task
-* Add the zip files to the release
-
 ### Step 1: :compass: Navigate to the actions page
 
    - Open your web browser and go to [GitHub](https://github.com/yourhandle)
@@ -33,7 +25,7 @@ permissions:
    contents: write
 ```
 
-- Then add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the `main` branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually.
+- We want the workflow to trigger on a `Push` on the `main` branch and we also like to be able to trigger the workflow manually. To enable manual triggering you can use the `workflow_dispatch` event. Also add the `push` trigger only on the main branch to trigger the workflow. For manual we allow every branch. The YAML to make this happen is as follows:
 
 ```yaml
 on:
@@ -42,8 +34,7 @@ on:
   workflow_dispatch:
 ```
     
-- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. The job runs tasks to clone the repo on the build agent, install some helper tools and  determine the version. 
-- Try to find the action in the marketplace and add it to the workflow manually as well
+- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. We start the job by cloning the repo on the build agent. Next, we install the GitVersion tool to determine the correct version number for the software release. This is done with the action: `uses: gittools/actions/gitversion/setup`. Go to the action source location and determine the latest version you want to use. As of this writing, it is version v0.10.2. YOu define we want to use the versionSpec '5.x' and you call the action to execute the semVersion tool. YOu can also find the action in the marketplace and add it to the workflow manually as well. The following code snippet shows the executed steps to be added to the workflow:
 
 ```yaml
 jobs:
@@ -94,12 +85,13 @@ Now we need to build the dotnet codebase and publish them.
    - name: Publish with dotnet (Ordering)
      run: dotnet publish ordering/ordering.csproj -c Release
 ```
+💡 Tip: you can ask Copilot chat if it can rewrite the different steps into a more compact set of statements that yields the same results. This can help you improve the maintainability of the YAML file in the long run.
 
-
-### Step 4: :package: Create deployment zip file
+### Step 4: :package: Create a deployment zip file
 Now that the codebase has been built, we can create a zip file of the files that can be published to Azure.
-
-- Continue adding the following steps to the YAML configuration to define the build process for the `ordering` project and create zip artifacts. These artifacts will be used for deployment and can also be assigned to a GitHub release.
+We use the `publish` output and zip that into a zip file. You can use the `zip` command that is default available on the runner.
+Do this for `Ordering`, `Frontend`, and `Catalog`.
+The YAML to make this happen is as follows:
 
 ```yaml
 
@@ -112,7 +104,7 @@ Now that the codebase has been built, we can create a zip file of the files that
 ```
 
 ### Step 5: :rotating_light: Create a GitHub Release
-To maintain the version and keep this as an administration we can create a GitHub Release. A GitHub release is used to package and distribute a specific version of a software project or codebase.
+Now that we are ready to ship the new version of the software we are going to create a release. To maintain the version and keep this as an administration we can create a GitHub Release. A GitHub release is used to package and distribute a specific version of a software project or codebase.
 
 We can do that manually but we can also use the GitHub API to do that for us. 
 
