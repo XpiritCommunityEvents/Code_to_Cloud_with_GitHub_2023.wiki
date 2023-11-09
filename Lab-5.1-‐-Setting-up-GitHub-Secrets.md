@@ -1,4 +1,4 @@
-# Lab 99.1 Setting up GitHub Secrets
+# Lab 5.1 Setting up GitHub Secrets
 
 # Objective
 In this Hands-On Lab, you will create a GitHub Personal Access Token to use the API and store this in a GitHub Secret. 
