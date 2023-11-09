@@ -1,83 +1,37 @@
-# 5. GitHub Advanced Security: Setting up Code Scanning and Secret Scanning for your repository
+## Objective
 
-## Objectives of this hands-on lab
-This hands-on lab has the goal to learn you how you can set up Code Scanning for your repository and to let you experience how its features help you to find security vulnerabilities and code errors in the code in your repository. You will also learn how to enable Secret Scanning and will experience how it is able to scan your repository for known types of secrets and what it's capabilities are in order to prevent fraudulent use. Good luck! 👍
+This hands-on lab has the goal to learn you how you can set up Code Scanning for your repository and to let you experience how its features help you to find security vulnerabilities and code errors in the code in your repository. Good luck! 👍
 
-This hands on lab consists of the following steps:
-- [5.1 Enabling GitHub Advanced Security on your repository](#51-enabling-github-advanced-security-on-your-repository)
-- [5.2 Code Scanning](#52-code-scanning)
-- [5.2.1 Code Scanning: What is it?](#521-code-scanning-what-is-it)
-- [5.2.2 Enabling the Code Scanning functionality](#522-enabling-the-code-scanning-functionality)
-- [5.2.3 Analyzing Code Scanning outcomes](#523-analyzing-code-scanning-outcomes)
-- [5.3 Secret Scanning](#53-secret-scanning)
-- [5.3.1 Secret Scanning: What is it?](#531-secret-scanning-what-is-it)
-- [5.3.2 Enabling Secret Scaning functionality](#532-enabling-secret-scanning-functionality)
-- [5.3.3 Managing Secret Scanning alerts](#533-managing-secret-scanning-alerts)
-- [5.3.4 Secret Scanning: Alert notifications](#534-secret-scanning-alert-notifications)
-- [5.3.5 Secret Scanning: Securing compromised secrets](#535-secret-scanning-securing-compromised-secrets)
-- [If time permits: Triggering Secret Scanning by inserting a connection string](#if-time-permits-triggering-secret-scanning-by-inserting-a-connection-string)
+## Steps
 
-### 5.1 Enabling GitHub Advanced Security on your repository
-Should GitHub Advanced Security not be enabled yet on your repository, you can enable it from the `Settings` menu on your repository, then under `Security & Analysis`, in the section `GitHub Advanced Security`, click `Enable`. Advanced Security should be enabled in order to enable Code Scanning and Secret Scanning.
-
-![Advanced Security - Enable](../images/advancedsecurityenable.PNG)
-
-## 5.2 Code Scanning
-### 5.2.1 Code Scanning: What is it?
+# 5.2 Code Scanning
+### Step 1: :shield: Enable Code Scanning
 Code scanning is a feature that you use to analyze the code in a GitHub repository to find security vulnerabilities and coding errors. Any problems identified by the analysis are shown in GitHub.
 
-You can use code scanning to find, triage, and prioritize fixes for existing problems in your code. Code scanning also prevents developers from introducing new problems. You can schedule scans for specific days and times, or trigger scans when a specific event occurs in the repository, such as a push. If code scanning finds a potential vulnerability or error in your code, GitHub displays an alert in the repository. After you fix the code that triggered the alert, GitHub closes the alert. For more information, see [Managing code scanning alerts for your repository](https://docs.github.com/en/code-security/secure-coding/managing-code-scanning-alerts-for-your-repository]).
+You can use code scanning to find, triage, and prioritize fixes for existing problems in your code. Code scanning also prevents developers from introducing new problems. You can schedule scans for specific days and times, or trigger scans when a specific event occurs in the repository, such as a push. If code scanning finds a potential vulnerability or error in your code, GitHub displays an alert in the repository. After you fix the code that triggered the alert, GitHub closes the alert. 
 
-For GitHub Code Scanning documentation, please refer to: [https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/about-code-scanning](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/about-code-scanning)
+- Navigate to the `Settings` of your repository, click `Code Security & analysis` click `Set up | Default` for the `Code Scanning` feature.
 
-### 5.2.2 Enabling the Code Scanning functionality
-To enable GitHub Code Scanning, please navigate to the `Settings` of your repository, click `Security & analysis` click `Set up` for the `Code Scanning` feature.
+![Code Scanning - Set up](./images/codescanningsetup.PNG)
 
-![Code Scanning - Set up](../images/codescanningsetup.PNG)
+- A screen pop ups where you can enable Code Scanning. 
+- Keep the defaults and click the button <kbd>Enable CodeQL</kbd>
+- After this step, a GitHub action is triggered in the background. 
 
-You'll be directed to the `Get started with Code Scanning` form, from where you can set up code scanning to use the *CodeQL Analysis* product maintained by GitHub or a third-party code scanning tool. For this lab, we'll pick the CodeQL product. To enable this, you'll click the `Set up this workflow` for the `CodeQL Analysis` product maintained by GitHub.
+### Step 2: :eyeglasses: View Code Scanning Results
+Now we want to see the results of the various Code Scanning builds
 
-![Code Scanning - Get started](../images/getstartedwithcodescanning.PNG)
-
-After this step, a `codeql-analysis.yml` file is generated for you. For most projects, this workflow file will not need changes; you can simply commit it to your repository. 
-
-![Code Scanning - Commit](../images/codescanningcommit.PNG)
-
-Once your changes are committed, you will see the `codeql-analysis.yml` file in the new directory `./github/workflows`.
-
-![Code Scanning - CodeQL Analysis Workflow](../images/codeqlanalysisyml.PNG)
-
-When you click the file `codeql-analysis.yml`, you get to see the option `View runs`. 
-
-![Code Scanning - CodeQL view runs](../images/codeqlviewruns.PNG)
+- Navigate to the `actions` tab and click the CodeQL workflow.
 
 From here, you can see the list of workflows with the CodeQL workflow and the run history of the CodeQL workflow. In the default CodeQL analysis workflow, code scanning is configured to analyze your code each time you either push a change to the default branch or any protected branches, or raise a pull request against the default branch. As a result, code scanning will now commence. As you can see on the below screenshot, the workflow is currently running.
 
-![Code Scanning - CodeQL run history](../images/codeqlrunhistory.PNG)
+### Step 3: :mag: Analyzing Code Scanning outcomes
+- Navigate to the `Security` tab on your repository, and click `Code Scanning alerts`, you can see the active alerts for Code Scanning. From this view, you can view, fix, dismiss, or delete alerts for potential vulnerabilities or errors in your project's code.
 
-After some minutes, generally around 7 to 8 minutes, the workflow run will be completed and you will see the status being updated.
+- Each alert highlights a problem with the code and the name of the tool that identified it. You can see the line of code that triggered the alert, as well as properties of the alert, such as the severity, security severity, and the nature of the problem. Alerts also tell you when the issue was first introduced. For alerts identified by CodeQL analysis, you will also see information on how to fix the problem.
 
-![Code Scanning - CodeQL views runs (completed)](../images/codeqlviewruns_completed.PNG)
-
-Clicking through on the workflow run, by clicking on `Create codeql-analysis.yml`, you can see the details of the workflow run. 
-
-![Code Scanning - CodeQL workflow completed](../images/codeqlworkflow_completed.PNG)
-
-Great, now that your CodeQL workflow is completed, we can move on and discover the way your Code Scanning outcomes can be analyzed. 
-
-### 5.2.3 Analyzing Code Scanning outcomes
-When you navigate to the `Security` tab on your repository, and click `Code Scanning alerts`, you can see the active alerts for Code Scanning. From this view, you can view, fix, dismiss, or delete alerts for potential vulnerabilities or errors in your project's code.
-
-![Code Scanning - Security Tab](../images/codescanning_securitytab.PNG)
-
-Each alert highlights a problem with the code and the name of the tool that identified it. You can see the line of code that triggered the alert, as well as properties of the alert, such as the severity, security severity, and the nature of the problem. Alerts also tell you when the issue was first introduced. For alerts identified by CodeQL analysis, you will also see information on how to fix the problem.
-
-![Code Scanning - Alerts details](../images/codescanningalertdetails.PNG)
-
-For more detailed information on managing the Code Scanning alerts, refer to: [https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/managing-code-scanning-alerts-for-your-repository](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/managing-code-scanning-alerts-for-your-repository)
 
 ## 5.3 Secret Scanning
-### 5.3.1 Secret Scanning: What is it?
 If your project communicates with an external service, you might use a token or private key for authentication. Tokens and private keys are examples of secrets that a service provider can issue. If you check a secret into a repository, anyone who has read access to the repository can use the secret to access the external service with your privileges. We recommend that you store secrets in a dedicated, secure location outside of the repository for your project.
 
 Secret scanning will scan your entire Git history on all branches present in your GitHub repository for any secrets. Service providers can partner with GitHub to provide their secret formats for scanning. For more information, see "Secret scanning partner program."
@@ -130,3 +84,11 @@ You can trigger the Secret Scanning functionality by inserting a secret in your 
 * Open the file `/TailwindTraders.Website/Source/Tailwind.Traders.Web/appsettings.json`, 
 * At the end of the file, append the file with a `StorageAccountConnectionString` element and paste the copied connection string. 
 * Commit your changes and see whether you have been able to trigger a Secret Scanning alert (give the workflow some time to run after the commit) 
+
+## More Information
+- [Managing code scanning alerts for your repository](https://docs.github.com/en/code-security/secure-coding/managing-code-scanning-alerts-for-your-repository]).
+
+- [https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/about-code-scanning](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/about-code-scanning)
+
+- For more detailed information on managing the Code Scanning alerts, refer to: [https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/managing-code-scanning-alerts-for-your-repository](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/managing-code-scanning-alerts-for-your-repository)
+
