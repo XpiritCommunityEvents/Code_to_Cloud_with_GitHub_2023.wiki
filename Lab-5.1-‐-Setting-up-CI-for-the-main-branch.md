@@ -1,7 +1,13 @@
 ## Objective
-In this Hands-On Lab, you will create a GitHub Actions workflow for building and releasing web applications. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
+In this Hands-On Lab, you will create a GitHub Actions workflow for building and releasing our applications. You will navigate to your own GitHub repo, access the Actions tab, and build the workflow step by step using the GitHub Marketplace actions.
 
-## Steps
+## VALIDATE WE DO THE FOLLOWING STEPS
+* Build the sources
+* Run the unit tests
+* Add the sem version tasks
+* Create packages that can be installed using zip files (used by azure deploy)
+* Add the create release task
+* Add the zip files to the release
 
 ### Step 1: :compass: Navigate to the actions page
 
