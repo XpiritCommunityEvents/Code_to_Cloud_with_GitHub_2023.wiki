@@ -43,7 +43,7 @@ Browse around in your repository for a bit to get familiar with its structure.
 
 ## Recommended Bonus: :bulb: Create your own GitHub profile
 
-- Create a new repository called '<YourGitHubHandle>' in your own GitHub account.
+- Create a new repository called `<YourGitHubHandle>` in your own GitHub account.
 
 > Notice that GitHub will say that it is a ✨special✨ repository that you can use to add a README.md to your GitHub profile.
 
@@ -60,4 +60,4 @@ Browse around in your repository for a bit to get familiar with its structure.
      - Draw some inspiration from the [Markdown Cheatsheet](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) or [About GitHub Markdown](https://github.com/wulfland/AccelerateDevOps/issues/232) and spice it up.
      - Use https://github-emoji-picker.rickstaa.dev/ for some Git Emoji 
      - You can get some inspiration on these pages: https://github.com/wulfland or https://github.com/vriesmarcel
-- Navigate to [github.com/<YourGitHubHandle>](https://github.com/<YourGitHubHandle>) and see how it shows up.
+- Navigate to `https://github.com/<YourGitHubHandle>` and see how it shows up.
