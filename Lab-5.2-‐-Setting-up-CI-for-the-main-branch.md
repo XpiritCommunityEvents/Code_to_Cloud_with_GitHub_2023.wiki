@@ -104,12 +104,11 @@ The YAML to make this happen is as follows:
 ```
 
 ### Step 5: :rotating_light: Create a GitHub Release
-Now that we are ready to ship the new version of the software we are going to create a release. To maintain the version and keep this as an administration we can create a GitHub Release. A GitHub release is used to package and distribute a specific version of a software project or codebase.
+Now that we are ready to ship the new version of the software, we are going to create a release. When the release is created we want to trigger any workflows that can pick up the release and start a deployment. (next Lab). In order for a workflow to trigger other workflows, you need to use a different token then the default GITHUBTOKEN, since that token is restricted in triggering other workflows. For this we are going to use the created secret that we put into the GitHub secrets. 
 
-We can do that manually but we can also use the GitHub API to do that for us. 
+We are going to use the semantic version that we generated as the version number and we will add the zipfiles tot he release. Thsi way the release contains all artifact we use to deploy to production.  You can create a release by using the action `softprops/action-gh-release@v1`
 
-- Add the following step to the YAML configuration to create a GitHub release with the version provided by the package push:
-
+The code snippet that describes the next step is as follows: 
 ```yaml
    - name: Create a release with version provided by package push
      uses: softprops/action-gh-release@v1
@@ -126,5 +125,8 @@ We can do that manually but we can also use the GitHub API to do that for us.
 ### Step 6: :floppy_disk: Save and Commit
 
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
+Go to the actions tab in the GitHub portal and go to the action that shows up in the left pane with the name: `create-and-release-web-apps`
+and Manually trigger the workflow and see the results.
 
+Go to the releases in your repository and look at the release that was created. It contains the zip files, the description of all changes, and a version number that conforms to the semantic versioning numbering scheme.
 
