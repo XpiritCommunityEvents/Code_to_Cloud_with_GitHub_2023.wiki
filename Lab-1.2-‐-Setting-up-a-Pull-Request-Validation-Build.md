@@ -82,7 +82,7 @@ When you set up a workflow to validate your build, it is usually not enought to 
 ```
 
 ### Step 4: :deciduous_tree: Create a New Branch
-Now that we have created a build that can be used to test the changes we have made to our code base, we want to do this as part of every change a developer makes. The way to do this within GitHub is to start working with Pull Request. As part of a Pull Request (PR), you can also run automated builds t check a number of things for you. 
+Now that we have created a build that can be used to test the changes we have made to our code base, we want to do this as part of every change a developer makes. The way to do this within GitHub is to start working with Pull Requests. As part of a Pull Request (PR), you can also run automated builds to check a number of things for you. 
 A PR is always done on top of a branch. In order to test our build, we need to create a new branch, file a PR and test if it works.
 
    - In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
@@ -96,13 +96,13 @@ Now that we have created a branch, we need to make a change to make sure the bui
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
    - In the edit mode, make your desired changes to the file, provide a descriptive comment in the "Commit changes" text box, and click the "Commit changes" button to save your changes to the branch.
    - After committing, you'll see a message indicating that your branch has been updated. If everything went well, your build is already running.
-   - Check this in the actions tab.
+   - Check this in the Actions tab.
 
 ### Step 6: :gear: Go to Repository Settings
 Your build is now running on every push on a branch located in the `feature` folder. This is all great, but we can still make changes directly to the <kbd>main</kbd> branch. It would be better if we can enforce that all developers create a branch first and merge all changes to the <kbd>main</kbd> branch from that branch. We can do that by creating branch protection rules.
 
    - Navigate to your GitHub repository.
-   - In your GitHub Repositprym, click on the "Settings" tab, located on the right-hand side of your repository's menu.
+   - In your GitHub repository, click on the "Settings" tab, located on the right-hand side of your repository's menu.
    - In the left sidebar, click on "Branches".
    - Under the "Branch protection rules" section, click the "Add branch protection rule" button.
    - In the "Branch name pattern" field, type <kbd>main</kbd>.
