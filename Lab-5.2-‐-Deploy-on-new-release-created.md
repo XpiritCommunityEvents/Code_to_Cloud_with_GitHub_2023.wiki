@@ -1,5 +1,3 @@
-Certainly! I'll provide more detailed descriptions for each step.
-
 ## Objective
 Deploy the globoticket Frontend to a staging environment in Azure, validate the deployment, and perform a VIP swap for seamless production deployment.
 
@@ -111,5 +109,3 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
       inlineScript: |
         az webapp deployment slot delete --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}}
   ```
-
-This guide provides comprehensive step-by-step instructions and code snippets for deploying, validating, and promoting the globoticket Frontend in Azure.
