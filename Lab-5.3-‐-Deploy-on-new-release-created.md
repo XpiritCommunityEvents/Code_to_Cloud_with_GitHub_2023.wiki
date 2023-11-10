@@ -2,9 +2,46 @@
 Deploy the globoticket Frontend to a staging environment in Azure, validate the deployment, and perform a VIP swap for seamless production deployment.
 
 ## Steps
+### Step 0: Create a new Action Workflow file
+  - Open your web browser and go to [GitHub](https://github.com/yourhandle)
+   - On the GitHub dashboard, locate and click on your repository's name to navigate to your repository.
+   - In your repository, look for the "Actions" tab near the top menu.
+   - Click on the "Actions" tab to access the GitHub Actions page for your repository.
+   - Click on `New workflow` and select the option `Skip this and set up a workflow yourself`, this creates a new empty yaml file. 
+   - Start the workflow by giving it a name: "Deploy Frontend"
+   - Create a environment variable block where we can define the following environemnt variables: 
+     - The location where the test can find the homepage, call this variable `HomePage`. 
+     - The application name and name that variable `appname`.
+     - The Resource group name in Azure. Name that variable `resourcegroup`
+     - The deployment slot name where wew deploy the application. Name that varable `slotname` 
+
+   - Let the workflow be triggered by the fact a new release is created.
+   - Create a first job with the name deploy and let it run on umbuntu latest runner.
+   - Tie the job to the environment with the name `staging` and give the environment the url definition that comes from the output of the deployment step in the workfow.  
+
+The code for this should look like the following:
+```yaml
+name: Deploy Frontend
+env:
+  HomePage: ''
+  appname: globoticket
+  resourcegroup: globoticket
+  slotname: staging
+on:
+  release: 
+     types: [published] 
+     
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: 'staging'
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+
+```
 
 ### Step 1: Fetch Release Artifacts
-- **Description:** Retrieve the necessary artifacts for deployment from the latest GitHub release. This step fetches the required files to deploy the globoticket Frontend.
+ Retrieve the necessary artifacts for deployment from the latest GitHub release. This step fetches the required files to deploy the globoticket Frontend. It can retrieve the files from a release by refering to the release version. For this version you can use the event data you get from the trigger. This is the `release.id`. the code for this step should look as follows: 
 
   ```yaml
   - name: get release artifacts for deployment, picks data from latest release
@@ -17,8 +54,14 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
   ```
 
 ### Step 2: Azure Login
-- **Description:** Log in to Azure using Azure CLI. This step ensures that the subsequent deployment and configuration steps have the necessary permissions to interact with Azure resources.
+Now that we have the zipfile that we want to deploy, we can get started with the resources in Azure. for any interaction with Azure, we first need to authenticate ourselves. For this we need credentials that we put in GitHUb Secrets. 
 
+# TODO: CREATE AZURE CREDENTILS
+
+Now that we have the secrets in the GitHub secrets store, we can log into the Azure account usign these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{secret.AZUREZ_CREDENTIALS}}`
+
+The code for this looks like follows:
+ 
   ```yaml
   - name: Azure Login
     uses: azure/login@v1
@@ -27,7 +70,11 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
   ```
 
 ### Step 3: Create Deployment Slot
-- **Description:** Create a deployment slot named 'staging' for the globoticket Frontend in the Azure Web App. Deployment slots allow testing changes in a separate environment before swapping to production.
+Now that we are authenticated, we can start creating changes in the Azure Environment. 
+
+We are going to deploy a new version of our webapplication and for this we are going to use a red/green deployment strategy. We use Azure Webapps for this and we created a App Service plan that supports the creation of so called Deployment slots. A deployment slot is a seperate url, where you can deploy the application. After deployment you can then test and validate if it works correctly and then slowly drive trafic to the new application. After validating this all works conform expectations we can then finaly swap the instance to be the new deployed application and remove the deployment slot.
+
+We will start with the creation of the deployment slot first. For thsi we are going to use the Azure Commandline interface and the command: `az webapp deployment slot create` We provide it the name, resource group and deployment slot name that we defined in the environment variable block at the begin of the workflow. the code for this looks as follows:
 
   ```yaml
   - name: Create Deployment Slot Staging
@@ -38,7 +85,7 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
   ```
 
 ### Step 4: Deploy to Azure Web App
-- **Description:** Deploy the globoticket Frontend to the Azure Web App's staging slot. This step uploads the application code and files to the specified Azure Web App slot.
+Now that we have the deployment slot available, we can deploy the new version of the application to this slot. Deploy the globoticket Frontend to for this we use the action `azure/webapps-deploy@v2` and we provide it the application name, the deployment slot name and the zipfile that we got from the release in step 1. The code for this looks as follows:
 
   ```yaml
   - name: Deploy to Azure Web App
@@ -51,7 +98,7 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
   ```
 
 ### Step 5: Set Homepage Location
-- **Description:** Set the homepage location for the next job. This step captures the URL of the deployed application for later use.
+We now have the application deployed in the deployment slot and we can start testing it and see if it is running as expected. The tests we have to test the application are written in Micrsoft PlayWright and expects an environment variable with the name `HomePage`. We can set this home page by using the output of the previous deployment task. To do this we can reference that output via the steps we defined and gave an `Id`. the `Id` we used for the previous step was `deploy-to-webapp` and we can reference this using the expression syntax: `{{steps.deploy-to-webapp.outputs.webapp-url}}` we can set this as the output for the job and makign the referencing simpler by using the `>>$GITHUB_OUTPUT` results. The following code shows the full step:
 
   ```yaml
   - name: Set homepage location for next job
@@ -60,7 +107,7 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
   ```
 
 ### Step 6: Validate Deployment
-- **Description:** Ensure the deployed application is healthy before proceeding with further testing. This step waits for the health endpoint to confirm the successful deployment.
+Before we run the tests against the application we validate if the application is deployed and ready. For this we can query the health-endpoint. You can write a simple bash command that will query this status and continue only when the result contains the status "Healty". The following code hows how this is done:
 
   ```yaml
   - name: ensure deployment is healthy before we test
@@ -79,33 +126,98 @@ Deploy the globoticket Frontend to a staging environment in Azure, validate the 
       done
     env: 
       homepage: ${{ needs.deploy.outputs.homepage }}
+  ```
+
+### Step 7: Run the Playwright Tests
+Now that we know the application is healthy we go and start the playwright tests. This is simply calling the commandline `dotnet tests` and provide it the test project we want to run. The following code will run the tests:
+
+```yaml
   - name: Run tests
     run: dotnet test Tests.Playwright/Tests.Playwright.csproj
     env: 
       homepage: ${{ needs.deploy.outputs.homepage }}
-  ```
+```
 
-### Step 7: VIP Swap
-- **Description:** Perform a VIP (Virtual IP) swap to seamlessly promote the staging environment to production. This step ensures a smooth transition of the globoticket Frontend to the production environment.
+### Step 7: Move first 10% traffic
+Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure commandline to instruct to move 10% traffic to the new deploment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
+
+The next job looks like follows:
 
   ```yaml
-  - name: Azure Login
-    uses: azure/login@v1
-    with:
-      creds: ${{ secrets.AZURE_CREDENTIALS }}
-  - name: vip swap
-    uses: Azure/cli@v1.0.7
-    with:
-      inlineScript: |
-        az webapp deployment slot swap --slot ${{env.slotname}}  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
-  - name: clear Routing rules (100% to production)
-    uses: Azure/cli@v1.0.7
-    with:
-      inlineScript: |
-        az webapp traffic-routing clear --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
-  - name: clear staging slot
-    uses: Azure/cli@v1.0.7
-    with:
-      inlineScript: |
-        az webapp deployment slot delete --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}}
-  ```
+  staging10:
+    runs-on: ubuntu-latest
+    needs: validate
+    environment:
+      name: 'staging10'
+    steps:
+    - name: Azure Login
+      uses: azure/login@v1
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
+    - name: TenPercent
+      uses: Azure/cli@v1.0.7
+      with:
+        inlineScript: |
+          az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
+```
+
+### Step 8: Move to 30% traffic
+Here we start increasing the traffic. This is done by again using the exact same job definition as before, but now we are going to use the environment `staging30`. 
+
+We want this to take some time before we take the next step. For this we can use the time delay of an environment. You create the job in an environment, e.g. `staging30` and set the time to 5 minutes. This way the step will take 5 minutes before it will start. This does imply we need to run this step as part of a new job. So you add a new job, give the job the name `staging30` and add the environment `staging30` that we configure in the gitHub Portal.
+The configuration looks as follows:
+
+![Configure Environment](images/image-environment30.png)
+
+Ensure you define the dependency on `staging10` otherwise the jib will be run in parallel. You create the sequence by defining dependencies between the jobs.
+
+the code for this looks as follows:
+  ```yaml
+  staging30:
+    runs-on: ubuntu-latest
+    needs: staging10
+    environment:
+      name: 'staging30'
+    steps:
+    - name: Azure Login
+      uses: azure/login@v1
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
+    - name: TenPercent
+      uses: Azure/cli@v1.0.7
+      with:
+        inlineScript: |
+          az webapp traffic-routing set --distribution ${{env.slotname}}=30  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
+```
+
+### Step 9: Final step, VIP swap and clean up
+Now that we know the application is doing ok we can move to the final step in the deployment. This is moving staging to production and removing the staging slot. For this we use again the Azure CLI and we use the command 
+
+```yaml
+VipSwap:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: vip swap
+        uses: Azure/cli@v1.0.7
+        with:
+          inlineScript: |
+            az webapp deployment slot swap --slot ${{env.slotname}}  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
+
+      - name: clear Routing rules (100% to production)
+        uses: Azure/cli@v1.0.7
+        with:
+          inlineScript: |
+            az webapp traffic-routing clear --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
+
+      - name: clear staging slot
+        uses: Azure/cli@v1.0.7
+        with:
+          inlineScript: |
+           az webapp deployment slot delete --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}}
+
+```
