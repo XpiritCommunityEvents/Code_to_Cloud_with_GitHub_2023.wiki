@@ -16,7 +16,7 @@ In this repository and Wiki, you will find everything you need to participate in
 - [[Lab 3.2 - Fearless Refactoring - Implement new feature|Lab 3.2 ‐ Fearless Refactoring ‐ Implement new feature]]
 - [[Lab 4.1 ‐ Enabling and using Dependabot on your repository|Lab 4.1 ‐ Enabling and using Dependabot on your repository]]
 - [[Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning|Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning]]
-- [[Lab-4.3 ‐ Enable Secret Scanning|Lab-4.3 ‐ Enable Secret Scanning]]
+- [[Lab 4.3 ‐ Enable Secret Scanning|Lab 4.3 ‐ Enable Secret Scanning]]
 - [[Lab-5.1 ‐ Setting up GitHub-Secrets|Lab-5.1 ‐ Setting up GitHub-Secrets]]
 - [[Lab-5.2 ‐ Setting up CI for the main branch|Lab-5.2 ‐ Setting up CI for the main branch]]
 - [[Lab-5.3 ‐ Deploy on new release created|Lab-5.3 ‐ Deploy on new release created]]
