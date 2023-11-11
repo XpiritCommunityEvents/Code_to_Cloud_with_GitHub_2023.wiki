@@ -65,7 +65,7 @@ You can find these resources, when you browse to https://portal.azure.com and wh
 `[Your-Github-Handle]@xebiacommunityeventsoutlook.onmicrosoft.com`
 and the password is:
 `HelloVSLive-2023!`
-
+ 
 When you see the action required Dialog, select ask later, so you don't configure 2 factor authentication.
 
 ![Action Required Dialog](images/action-required.png)
