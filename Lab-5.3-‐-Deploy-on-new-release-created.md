@@ -61,7 +61,10 @@ Before we can continue, you need to create a so called service principal, that w
 
 When we provisioned the Hands On Lab, we also provisoned Azure Resource for you that you can use to deploy your application to the Azure cloud.
 
-You can find these resources, when you browse to https://portal.azure.com and when asked for your credentials you can type in 
+You can find these resources, when you browse to https://portal.azure.com and when asked for your credentials you can type in for user name:
+`[Your-Github-Handle]@xebiacommunityeventsoutlook.onmicrosoft.com`
+and the password is:
+`HelloVSLive-2023!`
 
 When you see the action required Dialog, select ask later, so you don't configure 2 factor authentication.
 
