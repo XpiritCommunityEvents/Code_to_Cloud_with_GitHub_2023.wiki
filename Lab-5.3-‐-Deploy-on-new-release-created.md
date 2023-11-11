@@ -2,7 +2,7 @@
 Deploy the Globoticket Frontend to a staging environment in Azure, validate the deployment, and perform a VIP swap for seamless production deployment.
 
 ## Steps
-### :toolbox: Step 1: Create a new Action Workflow file
+### Step 1: :toolbox: Create a new Action Workflow file
   - Open your web browser and go to [GitHub](https://github.com/yourhandle)
   - On the GitHub dashboard, locate and click on your repository's name to navigate to your repository.
   - In your repository, look for the "Actions" tab near the top menu.
@@ -40,7 +40,7 @@ jobs:
 
 ```
 
-### :package: Step 2: Fetch Release Artifacts
+### Step 2: :package: Fetch Release Artifacts
 Retrieve the necessary artifacts for deployment from the latest GitHub release. This step fetches the required files to deploy the globoticket Frontend. It can retrieve the files from a release by referring to the release version. For this version you can use the event data you get from the trigger. This is the `release.id`. the code for this step should look as follows: 
 
   ```yaml
@@ -53,7 +53,7 @@ Retrieve the necessary artifacts for deployment from the latest GitHub release. 
       target: './'
   ```
 
-### :cop: Step 3: Azure Login
+###  Step 3: :cop: Azure Login
 Now that we have the zipfile that we want to deploy, we can get started with the resources in Azure. for any interaction with Azure, we first need to authenticate ourselves. For this we need credentials that we put in GitHUb Secrets. 
 
 ### :credit_card: Create Azure Credentials
@@ -99,7 +99,7 @@ After running the command you will find the following output:
 ```
 Copy the output and put this in a GitHub Secret for your repo and give it the name `AZUREZ_CREDENTIALS`
 
-Now that we have the secrets in the GitHub secrets store, we can log into the Azure account usign these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{secret.AZUREZ_CREDENTIALS}}`
+Now that we have the secrets in the GitHub secrets store, we can log into the Azure account usign these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{secret.AZURE_CREDENTIALS}}` which we put in in the previous lab
 
 The code for this looks as follows:
  

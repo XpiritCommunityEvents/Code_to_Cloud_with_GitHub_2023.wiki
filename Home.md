@@ -8,15 +8,18 @@ Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [
 In this repository and Wiki, you will find everything you need to participate in and explore the Hands-On Labs that we have created for you. So, join us for a full-day hands-on workshop exploring the exciting world of GitHub and Azure.
 
 ## 🔖 Table of Contents
+- [[Lab 1.0 ‐ Redeem Copilot coupon|Lab 1.0 ‐ Redeem Copilot coupon]]
 - [[Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository|Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository]]
-- [[Lab 1.2 ‐ Setting up a Pull Request Validation Build|Lab 1.2 ‐ Setting up a Pull Request Validation Build]]
+- [[Lab 1.2 ‐ Forking a repository and making a Pull Request|Lab 1.2 ‐ Forking a repository and making a Pull Request]]
+- [[Lab 1.3 ‐ Setting up a Pull Request Validation Build|Lab 1.3 ‐ Setting up a Pull Request Validation Build]]
 - [[Lab 2.1 - Setting up Codespace|Lab 2.1 ‐ Setting up Codespace]]
 - [[Lab 2.2 - Introduction to Copilot|Lab 2.2 ‐ Introduction to Copilot]]
 - [[Lab 3.1 - Fearless Refactoring - Fixing a bug|Lab 3.1 ‐ Fearless Refactoring ‐ Fixing a bug]]
 - [[Lab 3.2 - Fearless Refactoring - Implement new feature|Lab 3.2 ‐ Fearless Refactoring ‐ Implement new feature]]
 - [[Lab 4.1 ‐ Enabling and using Dependabot on your repository|Lab 4.1 ‐ Enabling and using Dependabot on your repository]]
-- [[Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning|Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning]]
+- [[Lab 4.2 ‐ Enabling Code Scanning|Lab 4.2 ‐ Enabling Code Scanning]]
 - [[Lab 4.3 ‐ Enable Secret Scanning|Lab 4.3 ‐ Enable Secret Scanning]]
+- [[Lab 4.4 ‐ Fix Code Scanning Bug|Lab 4.4 ‐ Fix Code Scanning Bug]]
 - [[Lab-5.1 ‐ Setting up GitHub-Secrets|Lab-5.1 ‐ Setting up GitHub-Secrets]]
 - [[Lab-5.2 ‐ Setting up CI for the main branch|Lab-5.2 ‐ Setting up CI for the main branch]]
 - [[Lab-5.3 ‐ Deploy on new release created|Lab-5.3 ‐ Deploy on new release created]]
