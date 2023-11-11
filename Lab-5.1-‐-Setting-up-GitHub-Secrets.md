@@ -1,5 +1,3 @@
-# Lab 5.1 Setting up GitHub Secrets
-
 # Objective
 In this Hands-On Lab, you will create a GitHub Personal Access Token to use the GitHub API and enable the triggering of other workflows as part of the action. You will also set up a secret to authenticate against Azure so we can deploy our application. 
 
@@ -18,7 +16,7 @@ Generating a Personal Access Token (PAT) with the right permissions in GitHub is
 - In the "Developer settings" page, find and click on "Personal access tokens" in the left sidebar. Click the "Fine-grained tokens"
 - On the "Personal access tokens" page, click the "Generate new token" button. Log in if asked.
 
-### Step 6: :gear: Configure the Token
+### Step 2: :gear: Configure the Token
 Every token can have fine-grained permissions associated to them. The more fine-grained you make them, the more secure it is.
 
 - Fill in the following information:
