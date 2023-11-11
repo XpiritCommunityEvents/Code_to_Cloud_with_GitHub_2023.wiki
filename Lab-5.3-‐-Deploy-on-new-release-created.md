@@ -138,7 +138,7 @@ Now that we know the application is healthy we go and start the playwright tests
       homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
-### :motor_scooter: Step 7: Move first 10% traffic
+### :motor_scooter: Step 8: Move first 10% traffic
 Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure commandline to instruct to move 10% traffic to the new deploment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
 
 The next job looks like follows:
@@ -161,7 +161,7 @@ The next job looks like follows:
           az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :racing_car: Step 8: Move to 30% traffic
+### :racing_car: Step 9: Move to 30% traffic
 Here we start increasing the traffic. This is done by again using the exact same job definition as before, but now we are going to use the environment `staging30`. 
 
 We want this to take some time before we take the next step. For this we can use the time delay of an environment. You create the job in an environment, e.g. `staging30` and set the time to 5 minutes. This way the step will take 5 minutes before it will start. This does imply we need to run this step as part of a new job. So you add a new job, give the job the name `staging30` and add the environment `staging30` that we configure in the gitHub Portal.
@@ -190,7 +190,7 @@ the code for this looks as follows:
           az webapp traffic-routing set --distribution ${{env.slotname}}=30  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :arrows_clockwise: Step 9: Final step, VIP swap and clean up
+### :arrows_clockwise: Step 10: Final step, VIP swap and clean up
 Now that we know the application is doing ok we can move to the final step in the deployment. This is moving staging to production and removing the staging slot. For this we use again the Azure CLI and we use the command `az webapp deployment slot swap` and we provide it the inputs of the resource group, the application name and the slot name.
 After we have run the VIP swap, all trafic is now going to the new web application and we can start to clean up. This entails the following steps:
  - Clear the Routing rules that are there. This is done with the Azure CLI command: `az webapp traffic-routing clear`
@@ -229,7 +229,7 @@ VipSwap:
 The overall workflow now looks as follows for your deployment:
 ![Deployment overview](images/deployment-overview.png)
 
-### :floppy_disk: Step 10  Save and Commit
+### :floppy_disk: Step 11  Save and Commit
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 Since this workflow does not have an manual trigger and gets triggered by the creation of a release, you first need to create a new release that triggers this workflow. 
 
