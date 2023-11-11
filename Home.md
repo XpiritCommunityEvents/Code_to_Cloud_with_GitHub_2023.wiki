@@ -8,6 +8,7 @@ Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [
 In this repository and Wiki, you will find everything you need to participate in and explore the Hands-On Labs that we have created for you. So, join us for a full-day hands-on workshop exploring the exciting world of GitHub and Azure.
 
 ## 🔖 Table of Contents
+- [[Lab 1.0 ‐ Redeem Copilot coupon|Lab 1.0 ‐ Redeem Copilot coupon]]
 - [[Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository|Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository]]
 - [[Lab 1.2 ‐ Setting up a Pull Request Validation Build|Lab 1.2 ‐ Setting up a Pull Request Validation Build]]
 - [[Lab 2.1 - Setting up Codespace|Lab 2.1 ‐ Setting up Codespace]]
