@@ -56,7 +56,48 @@ Retrieve the necessary artifacts for deployment from the latest GitHub release. 
 ### :cop: Step 3: Azure Login
 Now that we have the zipfile that we want to deploy, we can get started with the resources in Azure. for any interaction with Azure, we first need to authenticate ourselves. For this we need credentials that we put in GitHUb Secrets. 
 
-# :credit_card: TODO: CREATE AZURE CREDENTIALS
+### :credit_card: Create Azure Credentials
+Before we can continue, you need to create a so called service principal, that we can use to login to Azure and deploy our web application.
+
+When we provisioned the Hands On Lab, we also provisoned Azure Resource for you that you can use to deploy your application to the Azure cloud.
+
+You can find these resources, when you browse to https://portal.azure.com and when asked for your credentials you can type in 
+
+When you see the action required Dialog, select ask later, so you don't configure 2 factor authentication.
+
+![Action Required Dialog](images/action-required.png)
+
+You can do it, but we will delete all these accounts after the workshop
+
+Next you see the following portal:
+![Alt text](images/azure-portal.png)
+
+In the portal select the App Services icon. You will see there are three App Services created for you. 
+![Alt text](images/appservices.png)
+When you click on one app service, e.g. the frontend app service, you can see the details of the App Service where you can deploy the web application.
+
+We are going to deploy the Frontend, the catalog and the ordering service, to these appservices. 
+
+Now we need to generate credentials for our Action Workflow so it can authenticate and then deploy. For this we are going to use the terminal window in our CodeSpace. In the terminal window you can use the Azure Command Line Interface (CLI).
+WE first need to authenticate, for this you type the command: `az login`
+This will open the browser, wehre you can login again, with the same credentials used before.
+Next you can type the command: 
+ `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id} resourceGroups/{resource-group}--json-auth` For the `myApp` give it your own name you like. Then for the `subscription-id` and  the `resource-group` thefind these details in the portal. You can find them at the App Service details. The following screenshot shows where to find them:
+
+![App Service Details](images/app-services-details.png)
+
+After running the command you will find the following output:
+``` Console
+ {
+   "clientId": "<GUID>",
+   "clientSecret": "<STRING>",
+   "subscriptionId": "<GUID>",
+   "tenantId": "<GUID>",
+   "resourceManagerEndpointUrl": "<URL>"
+   (...)
+ }
+```
+Copy the output and put this in a GitHub Secret for your repo and give it the name `AZUREZ_CREDENTIALS`
 
 Now that we have the secrets in the GitHub secrets store, we can log into the Azure account usign these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{secret.AZUREZ_CREDENTIALS}}`
 
