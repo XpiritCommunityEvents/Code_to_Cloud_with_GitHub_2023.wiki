@@ -34,7 +34,7 @@ on:
   workflow_dispatch:
 ```
     
-- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. We start the job by cloning the repo on the build agent. Next, we install the GitVersion tool to determine the correct version number for the software release. This is done with the action: `uses: gittools/actions/gitversion/setup`. Go to the action source location and determine the latest version you want to use. As of this writing, it is version v0.10.2. YOu define we want to use the versionSpec '5.x' and you call the action to execute the semVersion tool. YOu can also find the action in the marketplace and add it to the workflow manually as well. The following code snippet shows the executed steps to be added to the workflow:
+- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `build` job, which will run on the `ubuntu-latest` runner. We start the job by cloning the repo on the build agent. Next, we install the GitVersion tool to determine the correct version number for the software release. This is done with the action: `uses: gittools/actions/gitversion/setup`. Go to the action source location and determine the latest version you want to use. As of this writing, it is version `v0.10.2`. You define we want to use the versionSpec `5.x` and you call the action to execute the `semVersion` tool. You can also find the action in the marketplace and add it to the workflow manually as well. The following code snippet shows the executed steps to be added to the workflow:
 
 ```yaml
 jobs:
@@ -85,6 +85,7 @@ Now we need to build the dotnet codebase and publish them.
    - name: Publish with dotnet (Ordering)
      run: dotnet publish ordering/ordering.csproj -c Release
 ```
+
 💡 Tip: you can ask Copilot chat if it can rewrite the different steps into a more compact set of statements that yields the same results. This can help you improve the maintainability of the YAML file in the long run.
 
 ### Step 4: :package: Create a deployment zip file
@@ -104,9 +105,9 @@ The YAML to make this happen is as follows:
 ```
 
 ### Step 5: :rotating_light: Create a GitHub Release
-Now that we are ready to ship the new version of the software, we are going to create a release. When the release is created we want to trigger any workflows that can pick up the release and start a deployment. (next Lab). In order for a workflow to trigger other workflows, you need to use a different token then the default GITHUBTOKEN, since that token is restricted in triggering other workflows. For this we are going to use the created secret that we put into the GitHub secrets. 
+Now that we are ready to ship the new version of the software, we are going to create a release. When the release is created we want to trigger any workflows that can pick up the release and start a deployment. (next Lab). In order for a workflow to trigger other workflows, you need to use a different token then the default `GITHUBTOKEN`, since that token is restricted in triggering other workflows. For this we are going to use the created secret that we put into the GitHub secrets. 
 
-We are going to use the semantic version that we generated as the version number and we will add the zipfiles tot he release. Thsi way the release contains all artifact we use to deploy to production.  You can create a release by using the action `softprops/action-gh-release@v1`
+We are going to use the semantic version that we generated as the version number and we will add the zipfiles to the release. This way the release contains all artifacts we use to deploy to production. You can create a release by using the action `softprops/action-gh-release@v1`
 
 The code snippet that describes the next step is as follows: 
 ```yaml
@@ -126,7 +127,6 @@ The code snippet that describes the next step is as follows:
 
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 Go to the actions tab in the GitHub portal and go to the action that shows up in the left pane with the name: `create-and-release-web-apps`
-and Manually trigger the workflow and see the results.
+and manually trigger the workflow and see the results.
 
 Go to the releases in your repository and look at the release that was created. It contains the zip files, the description of all changes, and a version number that conforms to the semantic versioning numbering scheme.
-

@@ -14,11 +14,11 @@ In this repository and Wiki, you will find everything you need to participate in
 - [[Lab 2.2 - Introduction to Copilot|Lab 2.2 ‐ Introduction to Copilot]]
 - [[Lab 3.1 - Fearless Refactoring - Fixing a bug|Lab 3.1 ‐ Fearless Refactoring ‐ Fixing a bug]]
 - [[Lab 3.2 - Fearless Refactoring - Implement new feature|Lab 3.2 ‐ Fearless Refactoring ‐ Implement new feature]]
-- [[Lab 4.1 - Enabling and using-Dependabot on your repository|Lab 4.1 - Enabling and using Dependabot on your repository]]
-- [[Lab 4.2 - Enabling Code Scanning and Secret Scanning|Lab 4.2 - Enabling Code Scanning and Secret Scanning]]
-- [[Lab-4.3 - Enable Secret Scanning|Lab-4.3 - Enable Secret Scanning]]
-- [[Lab-5.1 - Setting up GitHub-Secrets|Lab-5.1 - Setting up GitHub-Secrets]]
-- [[Lab-5.2 - Setting up CI for the main branch|Lab-5.2 - Setting up CI for the main branch]]
-- [[Lab-5.3 - Deploy on new release created|Lab-5.3 - Deploy on new release created]]
+- [[Lab 4.1 ‐ Enabling and using Dependabot on your repository|Lab 4.1 ‐ Enabling and using Dependabot on your repository]]
+- [[Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning|Lab 4.2 ‐ Enabling Code Scanning and Secret Scanning]]
+- [[Lab 4.3 ‐ Enable Secret Scanning|Lab 4.3 ‐ Enable Secret Scanning]]
+- [[Lab-5.1 ‐ Setting up GitHub-Secrets|Lab-5.1 ‐ Setting up GitHub-Secrets]]
+- [[Lab-5.2 ‐ Setting up CI for the main branch|Lab-5.2 ‐ Setting up CI for the main branch]]
+- [[Lab-5.3 ‐ Deploy on new release created|Lab-5.3 ‐ Deploy on new release created]]
 
 Feel free to explore the labs in the order that best suits your needs, and don't hesitate to reach out to our instructors with any questions or concerns. We hope you enjoy this workshop and gain valuable skills to streamline your code-to-cloud journey. Let's get started!
