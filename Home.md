@@ -10,7 +10,8 @@ In this repository and Wiki, you will find everything you need to participate in
 ## 🔖 Table of Contents
 - [[Lab 1.0 ‐ Redeem Copilot coupon|Lab 1.0 ‐ Redeem Copilot coupon]]
 - [[Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository|Lab 1.1 ‐ Getting familiar with GitHub and Setup you repository]]
-- [[Lab 1.2 ‐ Setting up a Pull Request Validation Build|Lab 1.2 ‐ Setting up a Pull Request Validation Build]]
+- [[Lab 1.2 ‐ Forking a repository and making a Pull Request|Lab 1.2 ‐ Forking a repository and making a Pull Request]]
+- [[Lab 1.3 ‐ Setting up a Pull Request Validation Build|Lab 1.3 ‐ Setting up a Pull Request Validation Build]]
 - [[Lab 2.1 - Setting up Codespace|Lab 2.1 ‐ Setting up Codespace]]
 - [[Lab 2.2 - Introduction to Copilot|Lab 2.2 ‐ Introduction to Copilot]]
 - [[Lab 3.1 - Fearless Refactoring - Fixing a bug|Lab 3.1 ‐ Fearless Refactoring ‐ Fixing a bug]]
