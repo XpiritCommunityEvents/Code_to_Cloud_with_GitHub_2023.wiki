@@ -2,7 +2,7 @@
 Deploy the Globoticket Frontend to a staging environment in Azure, validate the deployment, and perform a VIP swap for seamless production deployment.
 
 ## Steps
-### :toolbox: Step 0: Create a new Action Workflow file
+### :toolbox: Step 1: Create a new Action Workflow file
   - Open your web browser and go to [GitHub](https://github.com/yourhandle)
   - On the GitHub dashboard, locate and click on your repository's name to navigate to your repository.
   - In your repository, look for the "Actions" tab near the top menu.
@@ -40,7 +40,7 @@ jobs:
 
 ```
 
-### :package: Step 1: Fetch Release Artifacts
+### :package: Step 2: Fetch Release Artifacts
 Retrieve the necessary artifacts for deployment from the latest GitHub release. This step fetches the required files to deploy the globoticket Frontend. It can retrieve the files from a release by referring to the release version. For this version you can use the event data you get from the trigger. This is the `release.id`. the code for this step should look as follows: 
 
   ```yaml
@@ -53,7 +53,7 @@ Retrieve the necessary artifacts for deployment from the latest GitHub release. 
       target: './'
   ```
 
-### :cop: Step 2: Azure Login
+### :cop: Step 3: Azure Login
 Now that we have the zipfile that we want to deploy, we can get started with the resources in Azure. for any interaction with Azure, we first need to authenticate ourselves. For this we need credentials that we put in GitHUb Secrets. 
 
 # :credit_card: TODO: CREATE AZURE CREDENTIALS
@@ -69,7 +69,7 @@ The code for this looks as follows:
       creds: ${{ secrets.AZURE_CREDENTIALS }}
 ```
 
-### :spider_web: Step 3: Create Deployment Slot
+### :spider_web: Step 4: Create Deployment Slot
 Now that we are authenticated, we can start creating changes in the Azure Environment. 
 
 We are going to deploy a new version of our web application and for this we are going to use a red/green deployment strategy. We use Azure Web Apps for this and we created a App Service plan that supports the creation of so called Deployment slots. A deployment slot is a separate url, where you can deploy the application. After deployment you can then test and validate if it works correctly and then slowly drive trafic to the new application. After validating this all works conform expectations we can then finally swap the instance to be the new deployed application and remove the deployment slot.
@@ -84,7 +84,7 @@ We will start with the creation of the deployment slot first. For this we are go
         az webapp deployment slot create --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}}
 ```
 
-### :rocket: Step 4: Deploy to Azure Web App
+### :rocket: Step 5: Deploy to Azure Web App
 Now that we have the deployment slot available, we can deploy the new version of the application to this slot. Deploy the globoticket Frontend to for this we use the action `azure/webapps-deploy@v2` and we provide it the application name, the deployment slot name and the zipfile that we got from the release in step 1. The code for this looks as follows:
 
   ```yaml
@@ -97,7 +97,7 @@ Now that we have the deployment slot available, we can deploy the new version of
       package: ./frontend.zip
   ```
 
-### :house: Step 5: Set Homepage Location
+### :house: Step 6: Set Homepage Location
 We now have the application deployed in the deployment slot and we can start testing it and see if it is running as expected. The tests we have to test the application are written in Microsoft PlayWright and expects an environment variable with the name `HomePage`. We can set this home page by using the output of the previous deployment task. To do this we can reference that output via the steps we defined and gave an `Id`. the `Id` we used for the previous step was `deploy-to-webapp` and we can reference this using the expression syntax: `{{steps.deploy-to-webapp.outputs.webapp-url}}` we can set this as the output for the job and making the referencing simpler by using the `>>$GITHUB_OUTPUT` results. The following code shows the full step:
 
 ```yaml
@@ -106,7 +106,7 @@ We now have the application deployed in the deployment slot and we can start tes
       echo "homepage=${{ steps.deploy-to-webapp.outputs.webapp-url }}" >> $GITHUB_OUTPUT
 ```
 
-### :stethoscope: Step 6: Validate Deployment
+### :stethoscope: Step 7: Validate Deployment
 Before we run the tests against the application we validate if the application is deployed and ready. For this we can query the health-endpoint. You can write a simple bash command that will query this status and continue only when the result contains the status "Healthy". The following code hows how this is done:
 
 ```yaml
@@ -128,7 +128,7 @@ Before we run the tests against the application we validate if the application i
       homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
-### :test_tube: Step 7: Run the Playwright Tests
+### :test_tube: Step 8: Run the Playwright Tests
 Now that we know the application is healthy we go and start the playwright tests. This is simply calling the command line `dotnet tests` and provide it the test project we want to run. The following code will run the tests:
 
 ```yaml
@@ -138,7 +138,7 @@ Now that we know the application is healthy we go and start the playwright tests
       homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
-### :motor_scooter: Step 7: Move first 10% traffic
+### :motor_scooter: Step 9: Move first 10% traffic
 Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure commandline to instruct to move 10% traffic to the new deployment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
 
 The next job looks like follows:
@@ -161,7 +161,7 @@ The next job looks like follows:
           az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :racing_car: Step 9: Move to 30% traffic
+### :racing_car: Step 10: Move to 30% traffic
 Here we start increasing the traffic. This is done by again using the exact same job definition as before, but now we are going to use the environment `staging30`. 
 
 We want this to take some time before we take the next step. For this we can use the time delay of an environment. You create the job in an environment, e.g. `staging30` and set the time to 5 minutes. This way the step will take 5 minutes before it will start. This does imply we need to run this step as part of a new job. So you add a new job, give the job the name `staging30` and add the environment `staging30` that we configure in the gitHub Portal.
@@ -191,7 +191,7 @@ the code for this looks as follows:
           az webapp traffic-routing set --distribution ${{env.slotname}}=30  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :arrows_clockwise: Step 10: Final step, VIP swap and clean up
+### :arrows_clockwise: Step 11: Final step, VIP swap and clean up
 Now that we know the application is doing ok we can move to the final step in the deployment. This is moving staging to production and removing the staging slot. For this we use again the Azure CLI and we use the command `az webapp deployment slot swap` and we provide it the inputs of the resource group, the application name and the slot name.
 After we have run the VIP swap, all traffic is now going to the new web application and we can start to clean up. This entails the following steps:
  - Clear the Routing rules that are there. This is done with the Azure CLI command: `az webapp traffic-routing clear`
@@ -230,7 +230,7 @@ VipSwap:
 The overall workflow now looks as follows for your deployment:
 ![Deployment overview](images/deployment-overview.png)
 
-### :floppy_disk: Step 10 Save and Commit
+### :floppy_disk: Step 12 Save and Commit
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 Since this workflow does not have an manual trigger and gets triggered by the creation of a release, you first need to create a new release that triggers this workflow. 
 
