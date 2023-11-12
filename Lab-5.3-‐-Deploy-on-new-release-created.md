@@ -17,6 +17,7 @@ Deploy the Globoticket Frontend to a staging environment in Azure, validate the 
 
    - Let the workflow be triggered by the fact a new release is created.
    - Create a first job with the name deploy and let it run on `ubuntu-latest` runner.
+   - define the first job, has an output variable that results the homepage of the deployment.
    - Tie the job to the environment with the name `staging` and give the environment the url definition that comes from the output of the deployment step in the workfow.  
 
 The code for this should look like the following:
@@ -37,7 +38,14 @@ jobs:
     environment:
       name: 'staging'
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
-
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: 'staging'
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    outputs:
+      homepage: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
 ```
 
 ### Step 2: :package: Fetch Release Artifacts
@@ -81,7 +89,7 @@ When you click on one app service, e.g. the frontend app service, you can see th
 
 We are going to deploy the Frontend, the catalog and the ordering service, to these appservices. 
 
-Normaly you need to either get credentials for your Action Workflow from an administrator or generate it yourself. You need this to authenticate and then deploy. For you can use the terminal window in our CodeSpace. In the terminal window you can use the Azure Command Line Interface (CLI).
+Normally you need to either get credentials for your Action Workflow from an administrator or generate it yourself. You need this to authenticate and then deploy. For you can use the terminal window in our CodeSpace. In the terminal window, you can use the Azure Command Line Interface (CLI).
 WE first need to authenticate, for this you type the command: `az login`
 This will open the browser, wehre you can login again, with the same credentials used before.
 Next you can type the command: 
@@ -102,7 +110,7 @@ After running the command, you will find the following output:
 ```
 Copy the output and put this in a GitHub Secret for your repo and give it the name `AZURE_DEPLOY`
 
-_**NOTE: Unfortunately, we can not let you run this command since it requires owner rights in the subscription and is highly privileged. Hence we created an organizational secret with the name `AZURE_DEPLOY` that you can use in your workflow. This contains the details of the previous steps, executed by an administrator.**_
+> _**NOTE: Unfortunately, we can not let you run this command since it requires owner rights in the subscription and is highly privileged. Hence we created an organizational secret with the name `AZURE_DEPLOY` that you can use in your workflow. This contains the details of the previous steps, executed by an administrator.**_
 
 Now that we have the secrets in the GitHub secrets store, we can log into the Azure account using these credentials. For this we use the action `azure/login@v1` and specify the credentials as `${{ secret.AZURE_DEPLOY}}` which we put in in the previous lab
 
@@ -143,16 +151,7 @@ Now that we have the deployment slot available, we can deploy the new version of
       package: ./frontend.zip
   ```
 
-### :house: Step 6: Set Homepage Location
-We now have the application deployed in the deployment slot and we can start testing it and see if it is running as expected. The tests we have to test the application are written in Microsoft PlayWright and expects an environment variable with the name `HomePage`. We can set this home page by using the output of the previous deployment task. To do this we can reference that output via the steps we defined and gave an `Id`. the `Id` we used for the previous step was `deploy-to-webapp` and we can reference this using the expression syntax: `{{steps.deploy-to-webapp.outputs.webapp-url}}` we can set this as the output for the job and making the referencing simpler by using the `>>$GITHUB_OUTPUT` results. The following code shows the full step:
-
-```yaml
-  - name: Set homepage location for next job
-    run: |
-      echo "homepage=${{ steps.deploy-to-webapp.outputs.webapp-url }}" >> $GITHUB_OUTPUT
-```
-
-### :stethoscope: Step 7: Validate Deployment
+### :stethoscope: Step 6: Validate Deployment
 Before we run the tests against the application we validate if the application is deployed and ready. For this we can query the health-endpoint. You can write a simple bash command that will query this status and continue only when the result contains the status "Healthy". The following code hows how this is done:
 
 ```yaml
@@ -174,7 +173,7 @@ Before we run the tests against the application we validate if the application i
       homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
-### :test_tube: Step 8: Run the Playwright Tests
+### :test_tube: Step 7: Run the Playwright Tests
 Now that we know the application is healthy we go and start the playwright tests. This is simply calling the command line `dotnet tests` and provide it the test project we want to run. The following code will run the tests:
 
 ```yaml
@@ -184,7 +183,7 @@ Now that we know the application is healthy we go and start the playwright tests
       homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
-### :motor_scooter: Step 9: Move first 10% traffic
+### :motor_scooter: Step 8: Move first 10% traffic
 Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure command line to instruct to move 10% of traffic to the new deployment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
 
 The next job looks like the following:
@@ -207,7 +206,7 @@ The next job looks like the following:
           az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :racing_car: Step 10: Move to 30% traffic
+### :racing_car: Step 9: Move to 30% traffic
 Here we start increasing the traffic. This is done by again using the exact same job definition as before, but now we are going to use the environment `staging30`. 
 
 We want this to take some time before we take the next step. For this we can use the time delay of an environment. You create the job in an environment, e.g. `staging30` and set the time to 5 minutes. This way the step will take 5 minutes before it will start. This does imply we need to run this step as part of a new job. So you add a new job, give the job the name `staging30` and add the environment `staging30` that we configure in the gitHub Portal.
@@ -237,7 +236,7 @@ the code for this looks as follows:
           az webapp traffic-routing set --distribution ${{env.slotname}}=30  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}
 ```
 
-### :arrows_clockwise: Step 11: Final step, VIP swap and clean up
+### :arrows_clockwise: Step 10: Final step, VIP swap and clean up
 Now that we know the application is doing ok we can move to the final step in the deployment. This is moving staging to production and removing the staging slot. For this we use again the Azure CLI and we use the command `az webapp deployment slot swap` and we provide it the inputs of the resource group, the application name and the slot name.
 After we have run the VIP swap, all traffic is now going to the new web application and we can start to clean up. This entails the following steps:
  - Clear the Routing rules that are there. This is done with the Azure CLI command: `az webapp traffic-routing clear`
@@ -276,12 +275,14 @@ VipSwap:
 The overall workflow now looks as follows for your deployment:
 ![Deployment overview](images/deployment-overview.png)
 
-### :floppy_disk: Step 12 Save and Commit
+### :floppy_disk: Step 11 Save and Commit
 - After completing the workflow setup in your YAML configuration file, ensure that you save the changes and commit the file to your repository.
 Since this workflow does not have an manual trigger and gets triggered by the creation of a release, you first need to create a new release that triggers this workflow. 
 
 Go to the actions tab in the GitHub portal and go to the action that shows up in the left pane with the name: `create-and-release-web-apps`
 and Manually trigger the workflow and see the CD workflow you just created now gets triggered the moment a release is created.
+
+> Note, in the folder LabFiles you can find the completed workflow that contains all these steps. You can use this if you get stuck or want to clarify things that you can't find in the lab description.
 
 # :alarm_clock: If Time Permits: Create reusable workflows
 You have seen that the step for moving to 10% traffic and then to 30% traffic is more or less the same, only the variables and the name of the environment changed. In this Lab you are going to optimize the workflow so it uses a re-usable workflow and you improve the maintainability of the repository.
