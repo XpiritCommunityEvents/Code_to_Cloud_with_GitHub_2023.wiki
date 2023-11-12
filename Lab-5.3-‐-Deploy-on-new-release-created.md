@@ -85,7 +85,7 @@ Now we need to generate credentials for our Action Workflow so it can authentica
 WE first need to authenticate, for this you type the command: `az login`
 This will open the browser, wehre you can login again, with the same credentials used before.
 Next you can type the command: 
- `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id} resourceGroups/{resource-group}--json-auth` For the `myApp` give it your own name you like. Then for the `subscription-id` and  the `resource-group` thefind these details in the portal. You can find them at the App Service details. The following screenshot shows where to find them:
+ `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `subscription-id` and  the `resource-group`, find these details in the portal. You can find them at the App Service details. The following screenshot shows where to find them:
 
 ![App Service Details](images/app-services-details.png)
 
@@ -100,9 +100,9 @@ After running the command you will find the following output:
    (...)
  }
 ```
-Copy the output and put this in a GitHub Secret for your repo and give it the name `AZUREZ_CREDENTIALS`
+Copy the output and put this in a GitHub Secret for your repo and give it the name `AZURE_CREDENTIALS`
 
-Now that we have the secrets in the GitHub secrets store, we can log into the Azure account usign these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{secret.AZURE_CREDENTIALS}}` which we put in in the previous lab
+Now that we have the secrets in the GitHub secrets store, we can log into the Azure account using these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{ secret.AZURE_CREDENTIALS }}` which we put in in the previous lab
 
 The code for this looks as follows:
  
