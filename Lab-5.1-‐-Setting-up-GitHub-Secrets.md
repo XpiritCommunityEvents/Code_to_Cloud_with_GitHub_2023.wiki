@@ -44,8 +44,6 @@ You can now use the PAT in your application or GitHub Actions workflow by includ
 
 You can use this secret in your workflows by referencing ${{secrets.EXTENDED_ACCESSTOKEN}}.
 
-# Create a secret to authenticate against Azure
 
- ${{ secrets.AZURE_CREDENTIALS }}
 
 
