@@ -81,15 +81,15 @@ When you click on one app service, e.g. the frontend app service, you can see th
 
 We are going to deploy the Frontend, the catalog and the ordering service, to these appservices. 
 
-Now we need to generate credentials for our Action Workflow so it can authenticate and then deploy. For this we are going to use the terminal window in our CodeSpace. In the terminal window you can use the Azure Command Line Interface (CLI).
+Normaly you need to either get credentials for your Action Workflow from an administrator or generate it yourself. You need this to authenticate and then deploy. For you can use the terminal window in our CodeSpace. In the terminal window you can use the Azure Command Line Interface (CLI).
 WE first need to authenticate, for this you type the command: `az login`
 This will open the browser, wehre you can login again, with the same credentials used before.
 Next you can type the command: 
- `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `subscription-id` and  the `resource-group`, find these details in the portal. You can find them at the App Service details. The following screenshot shows where to find them:
+ `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `{subscription-id}` and  the `{resource-group}`, find these details in the portal. You can find them in the App Service details. The following screenshot shows where to find them:
 
 ![App Service Details](images/app-services-details.png)
 
-After running the command you will find the following output:
+After running the command, you will find the following output:
 ``` Console
  {
    "clientId": "<GUID>",
@@ -100,9 +100,11 @@ After running the command you will find the following output:
    (...)
  }
 ```
-Copy the output and put this in a GitHub Secret for your repo and give it the name `AZURE_CREDENTIALS`
+Copy the output and put this in a GitHub Secret for your repo and give it the name `AZURE_DEPLOY`
 
-Now that we have the secrets in the GitHub secrets store, we can log into the Azure account using these credentials. For this we use the action `azure/login@v1` and we specify the credentials to be `${{ secret.AZURE_CREDENTIALS }}` which we put in in the previous lab
+_**NOTE: Unfortunately, we can not let you run this command since it requires owner rights in the subscription and is highly privileged. Hence we created an organizational secret with the name `AZURE_DEPLOY` that you can use in your workflow. This contains the details of the previous steps, executed by an administrator.**_
+
+Now that we have the secrets in the GitHub secrets store, we can log into the Azure account using these credentials. For this we use the action `azure/login@v1` and specify the credentials as `${{ secret.AZURE_DEPLOY}}` which we put in in the previous lab
 
 The code for this looks as follows:
  
@@ -110,7 +112,7 @@ The code for this looks as follows:
   - name: Azure Login
     uses: azure/login@v1
     with:
-      creds: ${{ secrets.AZURE_CREDENTIALS }}
+      creds: ${{ secrets.AZURE_DEPLOY}}
 ```
 
 ### :spider_web: Step 4: Create Deployment Slot
@@ -183,9 +185,9 @@ Now that we know the application is healthy we go and start the playwright tests
 ```
 
 ### :motor_scooter: Step 9: Move first 10% traffic
-Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure commandline to instruct to move 10% traffic to the new deployment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
+Now that we know the application is doing what we expect, we can slowly move traffic to the new deployment. This is done by using traffic routing that is part of Azure Webapps. We can use the Azure command line to instruct to move 10% of traffic to the new deployment. for this we use the command: `az webapp traffic-routing set --distribution ${{env.slotname}}=10  --name ${{env.appname}} --resource-group ${{env.resourcegroup}}` 
 
-The next job looks like follows:
+The next job looks like the following:
 
 ```yaml
   staging10:
@@ -197,7 +199,7 @@ The next job looks like follows:
     - name: Azure Login
       uses: azure/login@v1
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        creds: ${{ secrets.AZURE_DEPLOY}}
     - name: TenPercent
       uses: Azure/cli@v1.0.7
       with:
@@ -227,7 +229,7 @@ the code for this looks as follows:
     - name: Azure Login
       uses: azure/login@v1
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        creds: ${{ secrets.AZURE_DEPLOY}}
     - name: TenPercent
       uses: Azure/cli@v1.0.7
       with:
@@ -251,7 +253,7 @@ VipSwap:
       - name: Azure Login
         uses: azure/login@v1
         with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
+          creds: ${{ secrets.AZURE_DEPLOY}}
       - name: vip swap
         uses: Azure/cli@v1.0.7
         with:
