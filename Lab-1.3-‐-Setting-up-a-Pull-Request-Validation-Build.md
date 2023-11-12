@@ -75,7 +75,7 @@ When you set up a workflow to validate your build, it is usually not enought to 
 
 ```yaml
 - name: Test
-  run: dotnet test --logger "liquid.md;logfilename=testResults.md" --no-build
+  run: dotnet test --no-build --logger "liquid.md;logfilename=testResults.md" unittests/unittests.csproj
 - name: Output the results to the actions jobsummary
   if: always()
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
