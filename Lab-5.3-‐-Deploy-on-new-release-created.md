@@ -25,8 +25,8 @@ The code for this should look like the following:
 name: Deploy Frontend
 env:
   HomePage: ''
-  appname: globoticket
-  resourcegroup: globoticket
+  appname: <yourWebAppNameHere> #Get the details from Azure in step 3
+  resourcegroup: <yourResourceNameHere> #Get the details from Azure in step 3
   slotname: staging
 on:
   release: 
