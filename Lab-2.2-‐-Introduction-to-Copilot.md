@@ -2,7 +2,9 @@
 
 In this lab, you will get familiar with the Globoticket application via Copilot. You will practice some common actions in Copilot that will help you understand the code base and work with it, powered by AI.
 
-> NOTE: This lab asumes you completed Lab 1.0 ‐ Redeem Copilot coupon. This provides you with Copilot in your IDE's
+> NOTE: This lab assumes you completed Lab 1.0 ‐ Redeem Copilot coupon. This provides you with Copilot in your IDE's
+### Completion 0: 🔒 : Sign In to use Copilot
+In the previous Lab, you installed Copilot in your Codespace. Validate you are automatically signed in with the same GitHub account as the one you used to redeem the Copilot coupon (Lab 1.0)
 
 ### Completion 1: :paintbrush: Creation of Content
 In this exercise you are going to create some new content to a static database with the use of Copilot.
