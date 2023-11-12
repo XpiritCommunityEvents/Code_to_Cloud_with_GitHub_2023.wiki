@@ -95,7 +95,10 @@ Now that we have created a branch, we need to make a change to make sure the bui
 
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
    - In the edit mode, make your desired changes to the file, provide a descriptive comment in the "Commit changes" text box, and click the "Commit changes" button to save your changes to the branch.
-   - After committing, you'll see a message indicating that your branch has been updated. If everything went well, your build is already running.
+   - After committing, you'll see a message indicating that your branch has been updated. 
+   - If everything went well, nothing should be running, since the readme.md file is excluded with the path filter on the branch.
+   - Now, make a second change in the same feature branch, e.g. to the program.cs file and commit this.
+   - This time after committing, your build is already running.
    - Check this in the Actions tab.
 
 ### Step 6: :gear: Go to Repository Settings
