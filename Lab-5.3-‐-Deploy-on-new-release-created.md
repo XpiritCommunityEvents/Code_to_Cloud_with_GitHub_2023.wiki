@@ -38,12 +38,6 @@ jobs:
     environment:
       name: 'staging'
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: 'staging'
-      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
     outputs:
       homepage: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
 ```
