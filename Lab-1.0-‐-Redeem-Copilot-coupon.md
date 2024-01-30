@@ -9,7 +9,7 @@ Log in to GitHub with the GitHub user you want to use during the workshop.
 Verify you are logged-in otherwise the next steps will fail and the voucher get's voided!
 
 ## :triangular_flag_on_post: Step 2
-browse  to https://github.com/redeem/cfp-xl3602311. At the page, fill in your adress. It will not ask for a Credit Card.
+browse  to https://github.com/redeem/cfp-xebia-poland-25-202401. At the page, fill in your adress. It will not ask for a Credit Card.
 ![Redeem coupon page](images/image.png)
 Fill in all required fields and click Save.
 
