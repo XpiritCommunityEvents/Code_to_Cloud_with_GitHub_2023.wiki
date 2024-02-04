@@ -84,10 +84,10 @@ When you click on one app service, e.g. the frontend app service, you can see th
 We are going to deploy the Frontend, the catalog and the ordering service, to these appservices. 
 
 Normally you need to either get credentials for your Action Workflow from an administrator or generate it yourself. You need this to authenticate and then deploy. For you can use the terminal window in our CodeSpace. In the terminal window, you can use the Azure Command Line Interface (CLI).
-WE first need to authenticate, for this you type the command: `az login`
+We first need to authenticate, for this you type the command: `az login`
 This will open the browser, wehre you can login again, with the same credentials used before.
 Next you can type the command: 
- `az ad sp create-for-rbac --name "myApp" --role contributor --scopes subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `{subscription-id}` and  the `{resource-group}`, find these details in the portal. You can find them in the App Service details. The following screenshot shows where to find them:
+ `az ad sp create-for-rbac --name "myApp" --role contributor --sdk-auth --scopes subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `{subscription-id}` and  the `{resource-group}`, find these details in the portal. You can find them in the App Service details. The following screenshot shows where to find them:
 
 ![App Service Details](images/app-services-details.png)
 
@@ -103,6 +103,8 @@ After running the command, you will find the following output:
  }
 ```
 Copy the output and put this in a GitHub Secret for your repo and give it the name `AZURE_DEPLOY`
+> if you see other output, that states items like password, tenant and appid, then you forgot the --sdk-auth, which is required to get the output to authenticate with the SDK.
+
 
 > _**NOTE: Unfortunately, we can not let you run this command since it requires owner rights in the subscription and is highly privileged. Hence we created an organizational secret with the name `AZURE_DEPLOY` that you can use in your workflow. This contains the details of the previous steps, executed by an administrator.**_
 
