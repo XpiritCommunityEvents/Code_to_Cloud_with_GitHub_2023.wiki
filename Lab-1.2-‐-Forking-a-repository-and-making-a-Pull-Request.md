@@ -7,7 +7,7 @@ And, if we are at it, why not combine this by learning how to fork a repository,
 
 ### Step 1: :fork_and_knife: Create a fork and a Pull Request
 
-- Navigate to https://xpir.it/vslive2023-c2c-intro
+- Navigate to https://xpir.it/vslive2024-c2c-intro
 - Create a new file in this repository by pressing the <kbd>Add File</kbd> - <kbd>Create new File</kbd> button
 
 ![](./images/AddFile.png)
