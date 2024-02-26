@@ -3,7 +3,7 @@
 ![](./images/vslive-bg.png)
 
 ## Welcome! 🎉 
-Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [Marcel de Vries](https://github.com/vriesmarcel) and [René van Osnabrugge](https://github.com/renevanosnabrugge).[^1]
+Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [Marcel de Vries](https://github.com/vriesmarcel) and [René van Osnabrugge](https://github.com/renevanosnabrugge)[^1]
 
 In this repository and Wiki, you will find everything you need to participate in and explore the Hands-On Labs that we have created for you. So, join us for a full-day hands-on workshop exploring the exciting world of GitHub and Azure.
 
