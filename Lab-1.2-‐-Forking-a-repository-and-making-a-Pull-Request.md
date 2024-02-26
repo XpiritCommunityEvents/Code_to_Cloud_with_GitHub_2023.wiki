@@ -32,7 +32,7 @@ And, if we are at it, why not combine this by learning how to fork a repository,
 ![](./images/PRFromFork.png)
 
 - Create a Pull Request with the proposed changes. Use Markdown in the description field and mention @vriesmarcel, @roycornelissen and @renevanosnabrugge. Press the <kbd>Create Pull Request</kbd> button.
-- Find the Pull Request in the https://xpir.it/vslive2023-c2c-intro repository. Provide some comments.
+- Find the Pull Request in the https://xpir.it/vslive2024-c2c-intro repository. Provide some comments.
 
 # Tip :bulb:
 
