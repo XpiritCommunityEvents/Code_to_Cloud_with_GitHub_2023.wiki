@@ -1,6 +1,6 @@
 # Code to Cloud with GitHub ‐ Hands‐on Labs
 
-![](./images/vslive-bg.png)
+![](./images/vslive-bg-lv.png)
 
 ## Welcome! 🎉 
 Welcome to the lab section of the "Code to Cloud with GitHub" workshop, led by [Marcel de Vries](https://github.com/vriesmarcel) and [René van Osnabrugge](https://github.com/renevanosnabrugge)[^1]
