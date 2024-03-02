@@ -42,7 +42,7 @@ You can now use the PAT in your application or GitHub Actions workflow by includ
   - **Value**: Enter the Personal Access Token you generated in the previous steps and add the value.
 - After entering the secret name and value, click the "Add secret" or "Save secret" button to save the secret to your repository.
 
-You can use this secret in your workflows by referencing ${{secrets.EXTENDED_ACCESSTOKEN}}.
+You can use this secret in your workflows by referencing `${{secrets.EXTENDED_ACCESSTOKEN}}`.
 
 
 
