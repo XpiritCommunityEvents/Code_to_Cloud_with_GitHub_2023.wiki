@@ -28,10 +28,11 @@ permissions:
   contents: read
 ```
 
-- Then you will add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event on the <kbd>main</kbd> branch and the `workflow_dispatch` event. This means that every push will trigger this workflow, and you can trigger the workflow manually. Also notice the branch filter. This states that only branches that are created under the `feature/` folder will be triggered
+- Then you will add the following code to the YAML configuration to define the trigger for the workflow. This part includes the trigger for the `push` event to a feature branch and the `workflow_dispatch` event. This means that every push will trigger this workflow only when created with a matching name. You can also trigger the workflow manually. 
+
+Also notice the `paths` filter. This states that only files that are created under one of the defined folders will cause the triggering of this workflow. We do this to limit the workflow to be triggered only on relevant changes in the repository. e.g. a trigger would not be relevant if we update the `readme.md` in the root of the repo.
 
 ```yaml
-
 on:
   workflow_dispatch:
   push:
@@ -43,7 +44,7 @@ on:
 
 ```
     
-- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `fastfeedback` job, which will run on the `ubuntu-latest` runner. The job runs tasks to clone the repo on the build agent, restores dependencies and builds the software. It also add a markdown logger that shows the test results as part of the build output.  
+- Next, add the following code to the YAML configuration to define the jobs for the workflow. This part includes the `fastfeedback` job, which will run on the `ubuntu-latest` runner. The job runs tasks to clone the repo on the build agent, restores dependencies and builds the software. It also adds a markdown logger that shows the test results as part of the build output.  
 - Try to find the actions in the marketplace and add it to the workflow manually as well
 
 ```yaml
@@ -69,7 +70,7 @@ jobs:
 ```
 
 ### Step 3: :test_tube: Run tests
-When you set up a workflow to validate your build, it is usually not enought to just build your code. You might also want to run a number of tests as part of your build to test if everything still works and if no new issues :beetle: are introduced. To add tests and see the results of these tests in your build output, you can add the following actions to your workflow.
+When you set up a workflow to validate your build, it is usually not enought to just build your code. You might also want to run a number of tests as part of your build to test if everything still works and if no bugs :beetle: are introduced. To add tests and see the results of these tests in your build output, you can add the following actions to your workflow.
 
 - Add the following step to the YAML configuration to run the tests and publish it to the build output. This is done by the `$GITHUB_STEP_SUMMARY` variable.
 
@@ -80,17 +81,38 @@ When you set up a workflow to validate your build, it is usually not enought to 
   if: always()
   run: cat $(find . -name testResults.md) >> $GITHUB_STEP_SUMMARY
 ```
+> Note: the Test step produces a file, `testResults.md` that contains the output of the test results in Markdown. To get the results as part of the workflow run output, we output the contents of the file to the `$GITHUB_STEP_SUMMARY` environment variable. This is a special variable that is picked up by GitHub actions and will be shown as the result of a step in the action workflow results view.
 
-### Step 4: :deciduous_tree: Create a New Branch
-Now that we have created a build that can be used to test the changes we have made to our code base, we want to do this as part of every change a developer makes. The way to do this within GitHub is to start working with Pull Requests. As part of a Pull Request (PR), you can also run automated builds to check a number of things for you. 
-A PR is always done on top of a branch. In order to test our build, we need to create a new branch, file a PR and test if it works.
+### Step 4: :construction_worker: Prepare the Action Workflow for PR's
+Now that we have created a build that can be used to validate the changes we have made to our code base, we want to make sure this is run before developers merge changes to the main branch. The way to do this within GitHub is to start working with Pull Requests and protect the main branch with a branch protection rule that prevents direct commits to main. As part of a Pull Request (PR), you can run the workflow we created. 
+A PR is a collaboration tool to work on changes with a team of collaborators and uses always multiple branches. The PR contains information about the change we created and you can see the delta with the branch you want to push it to. In order to validate the changes in the PR, we set re-use the previously created workflow to also trigger on every pull request. this way we get guarantees that when we merge to main, it will not break the `main` branch code.
 
-   - In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
+In the workflow add the following trigger, so the workflow is also used when a pull request is created. You can optionaly also put the `paths` filter on there, so you only trigger a workflow when code files have changed.
+```yaml
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+    - 'frontend/**'
+    - 'catalog/**'
+    - 'ordering/**'
+  push:
+    branches: [ "feature/*" ]
+    paths:
+    - 'frontend/**'
+    - 'catalog/**'
+    - 'ordering/**'
+
+```
+
+ 
+### Step 5: :woman_technologist: Create a branch and make changes to the code
+Now we have everything set up to first validate the work we do for ourselves and when we start the collaboration with a PR. We also guard the main branch from any breaking changes.
+
+Now let's go through the way of work and see if all works as expected.
+- In your repository on GitHub, click on the "Branch" dropdown and type `feature/yourhandle` in the "Find or create a branch" field.
    - Click "Create branch: feature/yourhandle" to create a new branch.
-
-> Note the trigger that we have setup in Step 2. There we point to the feature branch in the format `feature\*`. This means that the build will run on every push on branches under the `feature` folder.
-
-### Step 5: :woman_technologist: Make changes to the code
+   
 Now that we have created a branch, we need to make a change to make sure the build will be triggered.
 
    - Navigate to the file you want to edit, e.g., `readme.md`. To do this, click the "Edit" button (pencil icon) on the top-right of the file.
@@ -123,8 +145,10 @@ Now, let's validate :white_check_mark: if everything works as configured.
    - First try to change a file directly in the main branch. When you try to save that, what happens?
    - Make a new change in a new branch under the `feature/` folder.
    - Create a "Pull request" from this change
+   - Check if a workflow got triggered on the creation of the pull request.
    - Review the changes in the pull request, and check that the build has run
    - If the build and tests succeed, click the "Merge pull request" button.
    - Provide a comment if necessary.
    - Confirm the merge.
+
 

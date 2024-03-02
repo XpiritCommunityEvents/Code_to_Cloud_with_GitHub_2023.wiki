@@ -22,13 +22,14 @@ Your Codespace is being created. After a few minutes, you will be able to see yo
 
 ### Step 2: :wrench: Install Extensions
 
-Now that we have a Codespace, we need to make it our own and configure your Codespace to your needs. 
+Now that we have a Codespace, we need to make it our own and configure your Codespace to your needs. We do this by adding extensions to the codespace environment. To ensure we get the same extensions installed every time we start a codespace we need to make this part of the codespace definition. This is done by adding them to the `devcontainer.json` file.
 
 - Go to the extensions tab on the left side and search the marketplace for GitHub Copilot. Install this extension.
 - After installation, stay on the extensions page, and click the "cog" (:gear:) icon. Choose "Add to devcontainer.json".
    ![Step 5](./images/addtodevcontainer.png)
-- GitHub Copilot Chat
-- GitHub Actions
+- Repeat these steps for the following extensions: 
+	- GitHub Copilot Chat
+	- GitHub Actions
 
 ### Step 3: :white_check_mark: Verify Extension Installation
 
@@ -70,5 +71,10 @@ By completing these steps, you have successfully set up your Codespace with the 
 
 ## Recommended Bonus: :trophy: Create a new codespace from your devcontainer.json
 
-Now that you have setup a codespace with all extensions installed, try out the power of Codespace. If you create a new one, try and use the `.devcontainer.json` and create a new Codespace with all configuration already installed. 
+Now that you have setup a codespace with all extensions installed, try out the power of Codespaces assuming you are a new developer on the team. 
 
+- Delete the codespace you have.
+- Repeat the steps in step 1, where you create a new codespace.
+- Validate the newly created codespace contains all the extensions you placed in the configuration.
+
+Imagine a new developer joining the team and hitting the ground running, because there is no yackshaving involved getting to the first commit :rocket:

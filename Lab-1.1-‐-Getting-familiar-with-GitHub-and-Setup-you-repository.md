@@ -23,7 +23,7 @@ To get you repository and Azure environment created, you need to create an issue
 
    - When you use the Signup template, there is already information pre-filled, like Labels, Assignees and some description.
    - Give it a title and give a brief introduction of yourself in the description
-   - Mention `@renevanosnabrugge`, `@vriesmarcel`, and/or `@roycornelissen` in the description
+   - Mention `@renevanosnabrugge`and/or `@vriesmarcel` in the description
    - Click `Submit new issue`
 
 ### Step 2: :hourglass: Wait for your issue to be closed
@@ -31,7 +31,8 @@ Your moderators will monitor the incoming issues and close them. By closing them
 
 The workflow will create a repository called `attendeec2c-<YourGitHubHandle>` in our organization. It will give your user admin rights to this repository, and it will create an Azure AAD account called the same as your GitHub handle.
 
-If you are interested in what this workflow does, navigate to the .github/workflows folder and open the workflow file `provision-env.yml`
+We will go into much more detail on how you can create automation workflows in GitHub using GitHub Actions.
+If you are already interested in what this workflow does, navigate to the .github/workflows folder and open the workflow file `provision-env.yml`. We will explain how to create these types of workflows yourself in one of our next labs.
 
 ### Step 3: :+1: Accept your invitation
    - After your repository has been provisioned, you should receive an invitation in your inbox. It will be in your email and also in the notifications (📥 icon top right, next to your profile picture).

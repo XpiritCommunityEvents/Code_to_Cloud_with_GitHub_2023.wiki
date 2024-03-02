@@ -21,9 +21,9 @@ And, if we are at it, why not combine this by learning how to fork a repository,
      - What you want to learn today
      - Your preferred working conditions
      - Use Emoji to make it fun!
-     - Draw some inspiration from the other files in the repo (Marcel,Roy and Rene ) [Markdown Cheatsheet](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) or [About GitHub Markdown](https://github.com/wulfland/AccelerateDevOps/issues/232) and spice it up.
+     - Draw some inspiration from the other files in the repo (Marcel and Rene ) [Markdown Cheatsheet](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) or [About GitHub Markdown](https://github.com/wulfland/AccelerateDevOps/issues/232) and spice it up.
      - Use https://github-emoji-picker.rickstaa.dev/ for some Git Emoji 
-     - You can get some inspiration on these pages: https://github.com/wulfland or https://github.com/vriesmarcel
+     - You can get some inspiration on these pages: https://github.com/renevanosnabrugge or https://github.com/vriesmarcel
 - Navigate to `https://github.com/<YourGitHubHandle>` and see how it shows up.
 
 - Save the file and propose the changes
@@ -31,18 +31,20 @@ And, if we are at it, why not combine this by learning how to fork a repository,
 
 ![](./images/PRFromFork.png)
 
-- Create a Pull Request with the proposed changes. Use Markdown in the description field and mention @vriesmarcel, @roycornelissen and @renevanosnabrugge. Press the <kbd>Create Pull Request</kbd> button.
+- Create a Pull Request with the proposed changes. Use Markdown in the description field and mention @vriesmarcel and @renevanosnabrugge. Press the <kbd>Create Pull Request</kbd> button.
 - Find the Pull Request in the https://xpir.it/vslive2024-c2c-intro repository. Provide some comments.
 
 # Tip :bulb:
 
-You can have this as your homepage on GitHub as well. 
+You can use this detailed file about yourself also as your homepage on GitHub. This is the way to make this happen>
 
 - Create a new repository called `<YourGitHubHandle>` in your own GitHub account.
 
 > :bulb: Notice that GitHub will say that it is a ✨special✨ repository that you can use to add a README.md to your GitHub profile.
 
-<img width="731" alt="image" src="https://github.com/XpiritCommunityEvents/Code_to_Cloud_with_GitHub_2023/assets/641868/fa0d4d09-2b5d-4320-a5f4-6b7bb35a2688">
 
 - Add a file named 'README.md' in this repository.
-- In the `README.md` file, write your own introduction using Markdown.
+- In the `README.md` file, copy the contents you created in the previous step.
+- Commit your changes
+
+And voila, now you have a professional looking intro on GitHub
