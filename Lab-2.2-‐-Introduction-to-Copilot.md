@@ -128,5 +128,5 @@ A conversation can be
 - and only company addresses
 - no, just ignore live and gmail
 
-Copilot chats with you and makes modification as you go. Be careful! it matters which file is open at the time of asking. If it is a C# file, it will generate c# otherwise maybe something else.
+Copilot chats with you and makes modification as you go. Be careful! It matters which file is open at the time of asking. Copilot uses all open files to determine the context and make appropriate suggestions. If it is a C# file, it will generate C# otherwise, depending on the context, it might choose something else.
 
