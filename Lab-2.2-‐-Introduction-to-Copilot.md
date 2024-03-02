@@ -2,9 +2,10 @@
 
 In this lab, you will get familiar with the Globoticket application via Copilot. You will practice some common actions in Copilot that will help you understand the code base and work with it, powered by AI.
 
-> NOTE: This lab assumes you completed Lab 1.0 ‐ Redeem Copilot coupon. This provides you with Copilot in your IDE's
+> NOTE: This lab assumes you completed [[Lab 1.0 ‐ Redeem Copilot coupon|Lab 1.0 ‐ Redeem Copilot coupon]]. This provides you with Copilot in your IDE's
+
 ### Completion 0: 🔒 : Sign In to use Copilot
-In the previous Lab, you installed Copilot in your Codespace. Validate you are automatically signed in with the same GitHub account as the one you used to redeem the Copilot coupon (Lab 1.0)
+In the previous lab, you installed Copilot in your Codespace. Validate you are automatically signed in with the same GitHub account as the one you used to redeem the Copilot coupon (Lab 1.0)
 
 ### Completion 1: :paintbrush: Creation of Content
 In this exercise you are going to create some new content to a static database with the use of Copilot. The static database contains events that are sold on the internet and we like to have some more test data. Normally you would copy and paste the code in this file and make some changes. Let's see if Copilot can help us being more productive. 
@@ -17,19 +18,21 @@ In this exercise you are going to create some new content to a static database w
 We are going to add the birth date to the artist class. For this we need to add a new property to an existing class and update all existing code that uses this class and properties. This is something that is a tedious and repetitive job, can we nearshore this to Copilot?
 
 
-1. Go to the definition of the `Artist` class
+1. In the root of the catalog service, go to the definition of the `Artist` class
 2. Add property `DateTime BirthDate`
 3. Go back to `Database.cs`
 4. In the initializers for the artists, set your cursor before the closing `)`
 5. Press <kbd>tab</kbd> to complete the initialisation of `BirthDay` in all `Artist` objects
 
-### Completion 3: :new: New Method @@TODO
-We like to extend our fundtionality that we can accept new events from an external system. for this we need to expand our REST Api. Let's see if Copilot can help us write this new functionality by providing this intent in a comment. 
+### Completion 3: :new: New Method
+Now we would like to extend our functionality so that we can accept new events from an external system. For this we need to expand our REST API. 
+
+Let's see if Copilot can help us write this new functionality by providing this intent in a comment. 
 
 1. Select `catalog/Controllers/EventController.cs`
-2. Before the closing `}`, press <kbd>WinKey</kbd>/<kbd>Cmd</kbd>+<kbd>.</kbd>
+2. Before the closing `}`, press <kbd>CTRL</kbd>/<kbd>Cmd</kbd>+<kbd>I</kbd> to open Copilot inline chat
 3. Tell Copilot to generate a HttpPost method. Use the following prompt: "We want to accept new events in the REST Api and save it to the database"
-4. Copilot will provide you with suggestions. Chat with Copilot to generate the code you need.
+4. Copilot will provide you with suggestions. Chat with Copilot to generate the code you need. 
 5. Ignore any compile errors, you don't have to finish the rest of the code now
 
 ### Completion 4: :barber: Consistency of Style
@@ -55,10 +58,10 @@ Lets verify this is common behavior and not a lucky shot ;-)
 2. On the empty line before the `return` statement, type `// return NotFound if evt is null` <kbd>enter</kbd> and let Copilot generate the code
 
 
-### Code to Comment: :tada: Generating comments from code - 1 @@TODO verify
+### Code to Comment: :tada: Generating comments from code - 1
 In the EventController class goto the the method `GetAll()` and we want to add a good comment for this method describing what it does.
 
-1. Start typing `//` and watch Copilot suggest you the comment for your code. It understands you want to add comment to a method and it will use the lines of the method as context and generate it for you.
+1. Select the method and press <kbd>CTRL</kbd>+<kbd>I</kbd> and type `/doc` and watch Copilot suggest you the comment for your code. It understands you want to add comment to a method and it will use the lines of the method as context and generate it for you.
 
 ### Interaction 1: :mortar_board: Explain the selected code
 We can also use Copilot to explain a codebase. What is it that we see here in human language?
@@ -66,19 +69,20 @@ We can also use Copilot to explain a codebase. What is it that we see here in hu
 1. Open `ordering/Controllers/OrderController.cs`
 2. Right click in the editor, choose `Copilot > Explain this`
 3. Alternatively, use Copilot chat and ask it to explain the code, e.g.
-
+4. By typing `@workspace` you can ask questions about the open files
+6. To only talk about the current file you can ask
 ```
 > Can you explain the selected file?
 ```
 
-### Find where actions take place in the codebase @@TODO emoticon and verify
-Copilot can help you navigate your code. for this you can use Copilot chat and use the `/workspace` command to express you want an awnser in the context of the whole solution.
+### Interaction 2: :mag: Find where actions take place in the codebase 
+Copilot can help you navigate your code. For this you can use Copilot chat and use the `/workspace` command to express you want an answer in the context of the whole solution.
 
-You can now ask it questions about the codebase. e.g. `can you tell me where an order is submitted to the database. 
+You can now ask it questions about the codebase. e.g. `can you tell me where an order is submitted to the database`. 
 
 Copilot will tell you this takes place in the `SqlOrderSubmissionService` and point out the method.
 
-### Interaction 2: :test_tube: Generate unit tests
+### Interaction 3: :test_tube: Generate unit tests
 If you want to write Unit Tests, just to validate the code you have, Copilot can do that for you.
 
 1. Select the `SubmitOrder` method in `OrderController.cs`
@@ -88,7 +92,7 @@ If you want to write Unit Tests, just to validate the code you have, Copilot can
 Can you create unit tests for the selected file?
 ```
 
-### Interaction 3: :toolbox: Fix This
+### Interaction 4: :toolbox: Fix This
 It can also help in fixing issues.
 
 1. Open `catalog/Repositories/EventRepository.cs`
@@ -106,16 +110,23 @@ It can also help in fixing issues.
 
 3. Right click, `CoPilot -> Fix This`
 
-### Interaction 4: :memo: Generate Docs
+### Interaction 5: :memo: Generate Docs
 And write the documentation
 
 1. Select a piece of code
 2. Right click, `CoPilot -> Generate Docs`
 
-### Using Copilot as your pair programmer :male_programmer: @@TODO Emoticon and verify
+### :man_technologist: Using Copilot as your pair programmer 
 
 You can use Copilot as a real buddy while coding. e.g. when you want to verify the email adress before we are sending an email. Just ask your friend Copliot, can you provide me the code to verify this email adress is correct?
 
 As in a normal conversation, you get the response,but you want to be more specific. Now you ask it, can you change this to only accept `.com` addresses.
 
+A conversation can be
+- I want to verify a string input if this is an email address. can you give me the regex?
+- can you limit it to only.com?
+- and only company addresses
+- no, just ignore live and gmail
+
+Copilot chats with you and makes modification as you go. Be careful! it matters which file is open at the time of asking. If it is a C# file, it will generate c# otherwise maybe something else.
 

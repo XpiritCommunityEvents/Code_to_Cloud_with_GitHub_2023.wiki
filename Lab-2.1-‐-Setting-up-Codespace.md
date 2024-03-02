@@ -5,7 +5,7 @@ The objective of this Hands-On Lab is to get you familiar with GitHub Codespace 
 ## Steps
 
 ### Step 1: :computer: Create a codespace in your repository
-First we are going to create a plain vanilla Codespace that you can use to get familiar. The base image that is used to create a Codespace.
+First we are going to create a plain vanilla :icecream: Codespace that you can use to get familiar. The base image that is used to create a Codespace.
 
 Each Codespace you create is hosted by GitHub in a Docker container, running on a virtual machine. You can choose from a selection of virtual machine types, from 2 cores, 8 GB RAM, and 32 GB storage, up to 32 cores, 64 GB RAM, and 128 GB storage.
 

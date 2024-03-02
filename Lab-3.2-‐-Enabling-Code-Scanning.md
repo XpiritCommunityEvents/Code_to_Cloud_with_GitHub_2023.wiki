@@ -1,6 +1,6 @@
 ## Objective
 
-This hands-on lab has the goal to learn you how you can set up Code Scanning for your repository and to let you experience how its features help you to find security vulnerabilities and code errors in the code in your repository. Good luck! 👍
+This hands-on lab has the goal to teach you how you can set up Code Scanning for your repository and to let you experience how its features help you to find security vulnerabilities and code errors in the code in your repository. Good luck! 👍
 
 ## Steps
 
