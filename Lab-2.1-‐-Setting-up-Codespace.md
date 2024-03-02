@@ -41,7 +41,7 @@ Let's make sure that the extensions we added, are indeed added. When you add ext
 
 ```json
 	"extensions": [
-		"ms-dotnettools.csharp",
+		"ms-dotnettools.csdevkit",
 		"ms-vscode.powershell",
 		"humao.rest-client",
 		"GitHub.copilot",
