@@ -1,7 +1,7 @@
 # Redeem your Copilot Coupon
 
 To work with Copilot you need a subscription For this Hads-on lab we arranged a trial version for you that you can redeem by using a coupon code that we have for you.
-Please follow allong the next steps carefully to redeem your Copilot trial subscription. The coupon gives access to Copilot for 14 days.
+Please follow allong the next steps carefully to redeem your Copilot trial subscription. The coupon gives access to Copilot for 7 days.
 
 ## :shoe: Step 1
 Log in to GitHub with the GitHub user you want to use during the workshop.
