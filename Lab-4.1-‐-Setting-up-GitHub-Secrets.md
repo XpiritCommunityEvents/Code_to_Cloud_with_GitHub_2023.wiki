@@ -30,7 +30,7 @@ Every token can have fine-grained permissions associated to them. The more fine-
 - Copy the token to your clipboard. You won't be able to see it again after you close the page.
 - Store the token in a secure location. Do not share it openly or commit it to version control systems.
 
-### Step 3: ::closed_lock_with_key: Store the secret in GitHub Secrets to use it in Applications or Workflows
+### Step 3: :closed_lock_with_key: Store the secret in GitHub Secrets to use it in Applications or Workflows
 
 You can now use the PAT in your application or GitHub Actions workflow by including it as a secret or environment variable, depending on your use case. Remember to follow best practices for securely managing secrets in your projects. Hardcoding the secret in your files is not a good idea. You can use GitHub Secrets for that. 
 
