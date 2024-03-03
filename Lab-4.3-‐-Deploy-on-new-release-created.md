@@ -25,8 +25,8 @@ The code for this should look like the following:
 name: Deploy Frontend
 env:
   HomePage: ''
-  appname: <yourWebAppNameHere> #Get the details from Azure in step 3
-  resourcegroup: <yourResourceNameHere> #Get the details from Azure in step 3
+  appname: <yourWebAppNameHere> #Get the details from Azure in step 3 - app-<yourgithubhandle>-appname(frontend, catalog, ordering)
+  resourcegroup: <yourResourceNameHere> #Get the details from Azure in step 3 -rg-<yourgithubhandle>
   slotname: staging
 on:
   release: 
