@@ -133,6 +133,28 @@ We will start with the creation of the deployment slot first. For this we are go
       inlineScript: |
         az webapp deployment slot create --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}}
 ```
+The frontend application uses variables that are specified in the `appsettings.json` file to find the URI for the catalog and ordering services. We need to specify an override for these variables. You can find in the `program.cs` file in line 17 and 21, that these variables are used to configure the `HttpClient`.
+
+You can set the variable by either altering the `appsettings.json` file or by setting environment variables that will override the appsettings file.
+
+To set the environment variables on an app service we can use the `az` commandline. We use the `Azure` cli action again for this.
+
+Add to the workflow file the following actions:
+
+``` yaml
+- name: Set environment Variables catalog uri
+        uses: Azure/cli@v1.0.7
+        with:
+          inlineScript: |
+            az webapp config appsettings set --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}} --settings ApiConfigs__EventsCatalog__Uri="https://APPNAME-catalog.azurewebsites.net"
+- name: Set environment Variables ordering uri
+        uses: Azure/cli@v1.0.7
+        with:
+          inlineScript: |
+            az webapp config appsettings set --name ${{env.appname}} --resource-group ${{env.resourcegroup}} --slot ${{env.slotname}} --settings ApiConfigs__Ordering__Uri="https://APPNAME-ordering.azurewebsites.net"
+       
+```
+Replace the APPNAME in the script with the name of the app for respectively catalog and ordering.
 
 ### :rocket: Step 5: Deploy to Azure Web App
 Now that we have the deployment slot available, we can deploy the new version of the application to this slot. Deploy the globoticket Frontend to for this we use the action `azure/webapps-deploy@v2` and we provide it the application name, the deployment slot name and the zipfile that we got from the release in step 1. The code for this looks as follows:
