@@ -174,21 +174,19 @@ Before we run the tests against the application we validate if the application i
 
 ```yaml
   - name: ensure deployment is healthy before we test
-    run: |
-      HEALTH_ENDPOINT="https://globoticket-staging.azurewebsites.net/health/ready"
-      while true; do
-        response=$(curl -s "$HEALTH_ENDPOINT")
-        status=$(echo "$response" | jq -r '.status')
+  run: |
+      response=$(curl -s "${homepage}/health/ready")
+      status=$(echo "$response" | jq -r '.status')
 
-        if [[ "$status" == "Healthy" ]]; then
-          echo "Health endpoint current status :" $status
-          break
-        fi
+      while [[ "$status" != "Healthy" ]]; do
         echo "Waiting for health endpoint..."
         sleep 1
+        response=$(curl -s "${homepage}/health/ready")
+        status=$(echo "$response" | jq -r '.status')
       done
-    env: 
-      homepage: ${{ needs.deploy.outputs.homepage }}
+      echo "Health endpoint current status :" $status
+  env: 
+    homepage: ${{ needs.deploy.outputs.homepage }}
 ```
 
 ### :test_tube: Step 7: Run the Playwright Tests
