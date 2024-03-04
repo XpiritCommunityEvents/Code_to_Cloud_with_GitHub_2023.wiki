@@ -87,7 +87,7 @@ Normally you need to either get credentials for your Action Workflow from an adm
 We first need to authenticate, for this you type the command: `az login`
 This will open the browser, wehre you can login again, with the same credentials used before.
 Next you can type the command: 
- `az ad sp create-for-rbac --name "myApp" --role contributor --sdk-auth --scopes /subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `{subscription-id}` and  the `{resource-group}`, find these details in the portal. You can find them in the App Service details. The following screenshot shows where to find them:
+ `az ad sp create-for-rbac --name "myApp" --role contributor --json-auth --scopes /subscriptions/{subscription-id}/resourceGroups/{resource-group}` For the `myApp` give it your own name you like. Then for the `{subscription-id}` and  the `{resource-group}`, find these details in the portal. You can find them in the App Service details. The following screenshot shows where to find them:
 
 ![App Service Details](images/app-services-details.png)
 
