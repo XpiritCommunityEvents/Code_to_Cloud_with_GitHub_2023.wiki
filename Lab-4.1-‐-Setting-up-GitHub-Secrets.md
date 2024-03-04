@@ -35,8 +35,8 @@ Every token can have fine-grained permissions associated to them. The more fine-
 You can now use the PAT in your application or GitHub Actions workflow by including it as a secret or environment variable, depending on your use case. Remember to follow best practices for securely managing secrets in your projects. Hardcoding the secret in your files is not a good idea. You can use GitHub Secrets for that. 
 
 - In your repository, find the "Settings" tab, typically located on the right-hand side, below the repository's name.
-- Within the "Settings" tab, you'll see a sidebar on the left. Scroll down and find the "Secrets" or "Secrets & Encryptions" option. Click on it to access the repository's secrets management.
-- On the "Secrets" page, you'll see a list of existing secrets if any. To add a new secret, click on the "New repository secret" or similar button.
+- Within the "Settings" tab, you'll see a sidebar on the left. Scroll down and find the "Secrets & Variables" option. Click on Actions to manage the secrets used in actions.
+- On the "Secrets" tab, you'll see a list of existing secrets, if any. To add a new secret, click on the "New repository secret" or similar button.
 - A dialog or form will appear for you to define the secret:
   - **Name**: Enter the name of your secret. In this case, it should be `EXTENDED_ACCESSTOKEN` (or any name you want to use).
   - **Value**: Enter the Personal Access Token you generated in the previous steps and add the value.
